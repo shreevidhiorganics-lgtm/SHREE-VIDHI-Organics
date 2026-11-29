@@ -2,8 +2,9 @@ import React from "react";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Cancellation & Refund Policy | Shree Vidhi Organics",
-  description: "Learn about Shree Vidhi Organics return, refund, and replacement policies for Ayurvedic preparations.",
+  title: "Cancellation & Refund Policy",
+  description: "Learn about Shree Vidhi Organics order cancellation, return, refund, and replacement policies for pure Ayurvedic preparations.",
+  alternates: { canonical: "/return-policy" },
 };
 
 export default function ReturnPolicyPage() {

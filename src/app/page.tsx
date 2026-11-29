@@ -1,5 +1,7 @@
 import React from "react";
+import type { Metadata } from "next";
 import { HeroBanner } from "@/components/home/HeroBanner";
+import { OrganizationLocalBusinessJsonLd } from "@/components/seo/JsonLd";
 
 import { SeaBuckthornSpotlight } from "@/components/home/SeaBuckthornSpotlight";
 import { FeaturedSection } from "@/components/home/FeaturedSection";
@@ -14,6 +16,37 @@ import { dataStore } from "@/lib/db/data-store";
 
 export const revalidate = 60; // ISR cache revalidation
 
+export const metadata: Metadata = {
+  title: "Pure Ayurvedic Rituals, Hair Care & Skincare",
+  description:
+    "Handcrafted in Varanasi, India. Shop 100% pure Ayurvedic Kapur Kachri, Himalayan Sea Buckthorn pulp, Ubtan face packs & organic herbs. Free from chemicals.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Shree Vidhi Organics | Pure Ayurvedic Rituals, Hair Care & Skincare",
+    description:
+      "Handcrafted in Varanasi, India. Shop 100% pure Ayurvedic Kapur Kachri, Himalayan Sea Buckthorn pulp, Ubtan face packs & organic herbs.",
+    url: "https://www.shreevidhiorganics.com/",
+    type: "website",
+    images: [
+      {
+        url: "/pictures/banners/hero_banner_shreevidhi.png",
+        width: 1200,
+        height: 630,
+        alt: "Shree Vidhi Organics Pure Ayurvedic Rituals",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shree Vidhi Organics | Pure Ayurvedic Rituals from Varanasi",
+    description:
+      "100% pure Ayurvedic haircare, skincare & organic herbal powders handcrafted in Varanasi.",
+    images: ["/pictures/banners/hero_banner_shreevidhi.png"],
+  },
+};
+
 export default function HomePage() {
   const allProducts = dataStore.getProducts();
   const seaBuckthornProduct = allProducts.find(
@@ -22,6 +55,7 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col">
+      <OrganizationLocalBusinessJsonLd />
       {/* 1. Catchy & Minimalist Hero Section with Fixed Background */}
       <HeroBanner />
 

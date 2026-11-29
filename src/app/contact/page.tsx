@@ -14,11 +14,36 @@ export default function ContactPage() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    addToast("Dhanyawad! Your message has been sent to our Varanasi care team.", "success");
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        addToast(data.error || "Unable to send your message. Please try again.", "error");
+        return;
+      }
+      setSubmitted(true);
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        subject: "Product Consultation & Doshic Advice",
+        message: "",
+      });
+      addToast("Dhanyawad! Your message has been sent to our Varanasi care team.", "success");
+    } catch {
+      addToast("Network error sending message. Please try again.", "error");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -183,10 +208,11 @@ export default function ContactPage() {
 
                 <button
                   type="submit"
-                  className="bg-[#1C3F26] hover:bg-[#16331F] text-[#FAF8F5] font-medium py-3.5 px-8 rounded-full text-xs sm:text-sm shadow-[0_8px_20px_-4px_rgba(28,63,38,0.25)] flex items-center gap-2 transition-all"
+                  disabled={isSubmitting}
+                  className="bg-[#1C3F26] hover:bg-[#16331F] disabled:opacity-60 text-[#FAF8F5] font-medium py-3.5 px-8 rounded-full text-xs sm:text-sm shadow-[0_8px_20px_-4px_rgba(28,63,38,0.25)] flex items-center gap-2 transition-all"
                 >
                   <Send className="w-4 h-4 text-[#D8B980]" />
-                  <span>Send Message to Varanasi</span>
+                  <span>{isSubmitting ? "Sending..." : "Send Message to Varanasi"}</span>
                 </button>
               </form>
             )}

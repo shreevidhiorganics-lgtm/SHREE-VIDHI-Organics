@@ -27,7 +27,10 @@ import CookieConsentBanner from "@/components/marketing/CookieConsentBanner";
 import MarketingScripts from "@/components/marketing/MarketingScripts";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(getSiteUrl()),
+  metadataBase: new URL("https://www.shreevidhiorganics.com"),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Shree Vidhi Organics | Pure Ayurvedic Rituals, Hair Care & Skincare",
     template: "%s | Shree Vidhi Organics",
@@ -50,13 +53,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://shreevidhiorganics.com",
+    url: "https://www.shreevidhiorganics.com",
     title: "Shree Vidhi Organics | Pure Ayurvedic Rituals from Varanasi",
     description: "Time-tested organic and Ayurvedic skincare, haircare, and wellness preparations handcrafted in small batches.",
     siteName: "Shree Vidhi Organics",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
+        url: "/pictures/banners/hero_banner_shreevidhi.png",
         width: 1200,
         height: 630,
         alt: "Shree Vidhi Organics Sacred Ayurvedic Preparations",
@@ -81,34 +84,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Shree Vidhi Organics",
-    url: "https://shreevidhiorganics.com",
-    logo: "/pictures/brand/shreevidhi_logo.avif",
-    founder: {
-      "@type": "Person",
-      name: "Aditi Singh",
-    },
-    description: "Government-funded social enterprise in Varanasi founded by Aditi Singh. Authentic certified Ayurvedic Vidhi rituals, hair care, skincare, and superfoods.",
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "customer service",
-      email: "shreevidhiorganics@gmail.com",
-      areaServed: "IN",
-      availableLanguage: ["en", "hi"],
-    },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "N15/170 A Badi Gaibi Chauraha Birdopur",
-      addressLocality: "Varanasi",
-      addressRegion: "Uttar Pradesh",
-      postalCode: "221010",
-      addressCountry: "IN",
-    },
-  };
-
   return (
     <html lang="en" className="scroll-smooth">
       <head>
@@ -117,10 +92,6 @@ export default function RootLayout({
         <link
           href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
           rel="stylesheet"
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="min-h-screen flex flex-col font-sans bg-[#FAF8F5] text-[#18231C] antialiased selection:bg-[#7D9980]/20">

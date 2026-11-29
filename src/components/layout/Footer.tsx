@@ -86,8 +86,8 @@ export function Footer() {
                 alt="Shree Vidhi Organics"
                 height={44}
                 width={205}
-                style={{ width: "auto" }}
-                className="h-11 w-auto object-contain brightness-0 invert"
+                style={{ width: "auto", height: "auto" }}
+                className="max-h-11 object-contain brightness-0 invert"
               />
             </Link>
 

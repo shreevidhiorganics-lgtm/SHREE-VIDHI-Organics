@@ -165,8 +165,8 @@ export function Header() {
               alt="Shree Vidhi Organics"
               height={44}
               width={210}
-              style={{ width: "auto" }}
-              className="h-7 xs:h-8 sm:h-9 md:h-10 max-w-[115px] xs:max-w-[140px] sm:max-w-[180px] md:max-w-[210px] w-auto object-contain"
+              style={{ width: "auto", height: "auto" }}
+              className="max-h-7 xs:max-h-8 sm:max-h-9 md:max-h-10 max-w-[115px] xs:max-w-[140px] sm:max-w-[180px] md:max-w-[210px] object-contain"
               priority
             />
           </div>

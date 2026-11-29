@@ -84,7 +84,7 @@ export function QuickViewModal() {
                     selectedImageIdx === i ? "border-forest-900 shadow-sm scale-105" : "border-[#EDE7DD] opacity-70"
                   }`}
                 >
-                  <Image src={img.url} alt="" fill className="object-cover" />
+                  <Image src={img.url} alt="" fill sizes="80px" className="object-cover" />
                 </button>
               ))}
             </div>

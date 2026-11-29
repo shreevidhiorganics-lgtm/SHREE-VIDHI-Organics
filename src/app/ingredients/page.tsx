@@ -5,8 +5,10 @@ import { Sparkles, Leaf, ArrowRight } from "lucide-react";
 import { ingredients, products } from "@/lib/data/initial-data";
 
 export const metadata = {
-  title: "Vedic Herb Library & Materia Medica | Shree Vidhi Organics",
-  description: "Explore the sacred Ayurvedic herbs, roots, superfruits, and clays powering Shree Vidhi Organics formulations. Sanskrit names, botanical profiles, and traditional usage.",
+  title: "Vedic Herb Library & Materia Medica",
+  description:
+    "Explore the sacred Ayurvedic herbs, roots, superfruits, and clays powering Shree Vidhi Organics formulations with botanical profiles and traditional usage.",
+  alternates: { canonical: "/ingredients" },
 };
 
 export default function IngredientsPage() {

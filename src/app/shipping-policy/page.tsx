@@ -3,8 +3,9 @@ import Link from "next/link";
 import { Truck, ShieldCheck, MapPin, Sparkles } from "lucide-react";
 
 export const metadata = {
-  title: "Shipping & Delivery Policy | Shree Vidhi Organics",
-  description: "Express shipping timelines, standard shipping fee, and courier tracking details for Shree Vidhi Organics.",
+  title: "Shipping & Delivery Policy",
+  description: "Express pan-India shipping timelines, flat ₹49 delivery fee, and Shiprocket courier tracking details for Shree Vidhi Organics.",
+  alternates: { canonical: "/shipping-policy" },
 };
 
 export default function ShippingPolicyPage() {

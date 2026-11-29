@@ -1,8 +1,9 @@
 import React from "react";
 
 export const metadata = {
-  title: "Terms & Conditions | Shree Vidhi Organics",
-  description: "Terms and conditions of purchase for Shree Vidhi Organics.",
+  title: "Terms & Conditions",
+  description: "Terms and conditions of purchase, pricing in INR, and usage guidelines for Shree Vidhi Organics Ayurvedic products.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

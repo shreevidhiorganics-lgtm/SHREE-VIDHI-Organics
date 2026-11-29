@@ -74,6 +74,7 @@ export function SeaBuckthornSpotlight({ product }: SeaBuckthornSpotlightProps) {
                   alt="Shree Vidhi 100% Pure Himalayan Sea Buckthorn Pulp 500ml"
                   fill
                   priority
+                  sizes="(max-width: 640px) 224px, 256px"
                   className="object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.12)]"
                 />
               </div>

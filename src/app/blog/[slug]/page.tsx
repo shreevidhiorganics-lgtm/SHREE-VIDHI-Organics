@@ -3,12 +3,29 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Clock, User, Calendar, ArrowLeft, ArrowRight, Sparkles, BookOpen } from "lucide-react";
+import type { Metadata } from "next";
 import { blogs, products } from "@/lib/data/initial-data";
 import { ProductCard } from "@/components/products/ProductCard";
 
 interface BlogDetailPageProps {
   params: {
     slug: string;
+  };
+}
+
+export function generateMetadata({ params }: BlogDetailPageProps): Metadata {
+  const blog = blogs.find((b) => b.slug === params.slug);
+  if (!blog) return { title: "Article Not Found" };
+  return {
+    title: blog.title.slice(0, 60),
+    description: (blog.excerpt || blog.title).slice(0, 160),
+    alternates: { canonical: `/blog/${blog.slug}` },
+    openGraph: {
+      title: blog.title,
+      description: (blog.excerpt || blog.title).slice(0, 160),
+      type: "article",
+      url: `https://www.shreevidhiorganics.com/blog/${blog.slug}`,
+    },
   };
 }
 

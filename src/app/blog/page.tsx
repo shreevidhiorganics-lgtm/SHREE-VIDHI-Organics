@@ -5,8 +5,10 @@ import { Clock, User, ArrowRight, BookOpen, Sparkles } from "lucide-react";
 import { blogs } from "@/lib/data/initial-data";
 
 export const metadata = {
-  title: "The Ayurvedic Journal & Botanical Guides | Shree Vidhi Organics",
-  description: "Read time-honored Ayurvedic articles, hair care ritual guides, and botanical herbal wellness insights from Shree Vidhi Organics.",
+  title: "The Ayurvedic Journal & Botanical Guides",
+  description:
+    "Read time-honored Ayurvedic articles, hair care ritual guides, and botanical herbal wellness insights crafted in Varanasi by Shree Vidhi Organics.",
+  alternates: { canonical: "/blog" },
 };
 
 export default function BlogListingPage() {

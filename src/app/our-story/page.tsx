@@ -4,8 +4,10 @@ import Link from "next/link";
 import { Sparkles, Leaf, MapPin, Heart, ShieldCheck, ArrowRight, Award, HeartHandshake, CheckCircle2 } from "lucide-react";
 
 export const metadata = {
-  title: "Our Story & Varanasi Heritage | Shree Vidhi Organics",
-  description: "Founded by Aditi Singh after healing chronic PCOD/PCOS with Ayurveda. A government-funded social enterprise in Varanasi empowering rural women and farmers through pure Ayurvedic Vidhi.",
+  title: "Our Story & Varanasi Heritage",
+  description:
+    "Founded by Aditi Singh in Varanasi. A government-funded social enterprise empowering rural women through 100% pure Ayurvedic hair & skin remedies.",
+  alternates: { canonical: "/our-story" },
 };
 
 export default function OurStoryPage() {

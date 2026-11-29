@@ -60,7 +60,7 @@ export default function AdminCmsPage() {
           Content & Announcement Bar Management
         </h1>
         <p className="text-xs text-muted-foreground mt-0.5">
-          Update top announcement bar promotions, free shipping thresholds, and contact information without editing code.
+          Update top announcement bar promotions, shipping parameters, and contact information without editing code.
         </p>
       </div>
 
@@ -86,7 +86,7 @@ export default function AdminCmsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label className="text-xs font-bold text-forest-900 block mb-1">
-              Free Shipping Threshold (₹) *
+              Shipping Fee / Threshold Reference (₹) *
             </label>
             <input
               type="number"

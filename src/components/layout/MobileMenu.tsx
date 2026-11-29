@@ -55,8 +55,8 @@ export function MobileMenu() {
               alt="Shree Vidhi Organics"
               height={36}
               width={140}
-              style={{ width: "auto" }}
-              className="h-8 sm:h-9 w-auto object-contain"
+              style={{ width: "auto", height: "auto" }}
+              className="max-h-8 sm:max-h-9 object-contain"
             />
           </div>
           <button
@@ -254,7 +254,7 @@ export function MobileMenu() {
         <div className="p-4 bg-[#F5F1E9] border-t border-[#EDE7DD] text-xs text-forest-900/70 space-y-1.5 font-light">
           <div className="flex items-center gap-2">
             <Mail className="w-3.5 h-3.5 text-[#8C6D32]" />
-            <span>care@shreevidhiorganics.com</span>
+            <span>shreevidhiorganics@gmail.com</span>
           </div>
           <div className="flex items-center gap-2">
             <MapPin className="w-3.5 h-3.5 text-[#8C6D32]" />

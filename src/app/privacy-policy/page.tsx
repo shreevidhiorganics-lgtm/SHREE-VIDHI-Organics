@@ -1,8 +1,9 @@
 import React from "react";
 
 export const metadata = {
-  title: "Privacy Policy | Shree Vidhi Organics",
-  description: "Privacy commitments and data handling standards of Shree Vidhi Organics.",
+  title: "Privacy Policy",
+  description: "Privacy commitments and personal data handling standards of Shree Vidhi Organics for secure Ayurvedic shopping in India.",
+  alternates: { canonical: "/privacy-policy" },
 };
 
 export default function PrivacyPolicyPage() {

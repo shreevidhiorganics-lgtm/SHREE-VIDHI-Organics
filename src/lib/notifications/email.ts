@@ -219,7 +219,7 @@ function generateOrderEmailHtml(order: Order): string {
         </div>
 
         <p style="font-size: 11px; color: #8A948C; text-align: center; margin-top: 24px; border-top: 1px solid #F0ECE4; padding-top: 16px;">
-          Questions about your order? Reach our apothecary at orders@shreevidhiorganics.com<br>
+          Questions about your order? Reach our apothecary at shreevidhiorganics@gmail.com<br>
           Shree Vidhi Organics • Birdopur, Varanasi, Uttar Pradesh 221010
         </p>
       </div>
