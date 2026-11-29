@@ -81,6 +81,7 @@ export default function BlogDetailPage({ params }: BlogDetailPageProps) {
             alt={blog.title}
             fill
             priority
+            sizes="(max-width: 1024px) 100vw, 896px"
             className="object-cover"
           />
         </div>

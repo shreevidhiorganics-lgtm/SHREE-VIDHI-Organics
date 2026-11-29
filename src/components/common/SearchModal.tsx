@@ -210,6 +210,7 @@ export function SearchModal() {
                           }
                           alt={product.name}
                           fill
+                          sizes="80px"
                           className="object-cover object-center group-hover:scale-105 transition-transform"
                         />
                       </div>

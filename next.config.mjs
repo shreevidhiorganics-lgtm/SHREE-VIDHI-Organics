@@ -24,6 +24,10 @@ const nextConfig = {
         source: '/products/:path*',
         destination: '/pictures/products/:path*',
       },
+      {
+        source: '/favicon.ico',
+        destination: '/pictures/brand/shreevidhi_icon.png',
+      },
     ];
   },
   async headers() {
@@ -50,7 +54,7 @@ const nextConfig = {
           },
           {
             key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
+            value: 'camera=(), microphone=(), geolocation=()',
           },
           {
             key: 'Strict-Transport-Security',

@@ -87,7 +87,7 @@ export function Footer() {
                 height={44}
                 width={205}
                 style={{ width: "auto", height: "auto" }}
-                className="max-h-11 object-contain brightness-0 invert"
+                className="max-h-11 object-contain"
               />
             </Link>
 

@@ -110,8 +110,8 @@ export function FeaturedSection({
           })}
         </div>
 
-        {/* Products Grid: Perfectly balanced 3-column layout on desktop, 2-column on tablet, 1-column on mobile */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
+        {/* Products Grid: 2-column on mobile & tablet, 3-column on desktop */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8 max-w-6xl mx-auto">
           {displayedProducts.map((product, idx) => (
             <ScrollReveal
               key={product.id}

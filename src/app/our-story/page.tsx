@@ -35,6 +35,7 @@ export default function OurStoryPage() {
             alt="Shree Vidhi Organics Complete Product Range"
             fill
             priority
+            sizes="(max-width: 1024px) 100vw, 896px"
             className="object-contain p-2"
           />
         </div>

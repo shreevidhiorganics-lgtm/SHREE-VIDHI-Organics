@@ -176,6 +176,7 @@ export default function CartPage() {
                       }
                       alt={item.product.name}
                       fill
+                      sizes="112px"
                       className="object-cover object-center"
                     />
                   </div>

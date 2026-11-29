@@ -63,6 +63,7 @@ export default function ProductComparisonModal({
                         src={p.images[0]?.url || "/pictures/products/placeholder.png"}
                         alt={p.name}
                         fill
+                        sizes="120px"
                         className="object-cover"
                       />
                     </div>

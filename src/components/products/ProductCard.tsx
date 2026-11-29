@@ -139,8 +139,8 @@ export function ProductCard({ product }: ProductCardProps) {
           src={primaryImage}
           alt={`Shree Vidhi Organics ${product.name}`}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className={`object-contain p-4 sm:p-5 object-center transition-all duration-700 ease-out group-hover:scale-105 ${
+          sizes="(max-width: 1024px) 50vw, 33vw"
+          className={`object-contain p-3 sm:p-5 object-center transition-all duration-700 ease-out group-hover:scale-105 ${
             isHovered && hoverImage !== primaryImage ? "opacity-0" : "opacity-100"
           }`}
         />
@@ -152,8 +152,8 @@ export function ProductCard({ product }: ProductCardProps) {
               src={hoverImage}
               alt={`${product.name} back ingredient label`}
               fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className={`object-contain p-4 sm:p-5 object-center transition-all duration-700 ease-out group-hover:scale-105 absolute inset-0 ${
+              sizes="(max-width: 1024px) 50vw, 33vw"
+              className={`object-contain p-3 sm:p-5 object-center transition-all duration-700 ease-out group-hover:scale-105 absolute inset-0 ${
                 isHovered ? "opacity-100" : "opacity-0"
               }`}
             />
@@ -178,20 +178,20 @@ export function ProductCard({ product }: ProductCardProps) {
       </Link>
 
       {/* Card Content Base */}
-      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between bg-white">
+      <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between bg-white">
         <div>
           {/* Category & Rating Row */}
-          <div className="flex items-center justify-between text-xs text-muted-foreground mb-1.5 h-4">
-            <span className="font-semibold uppercase tracking-wider text-[10px] text-[#55755A]">
+          <div className="flex items-center justify-between gap-1 text-xs text-muted-foreground mb-1 sm:mb-1.5 h-4">
+            <span className="font-semibold uppercase tracking-wider text-[9px] sm:text-[10px] text-[#55755A] truncate">
               {product.categoryName || "Ayurvedic Care"}
             </span>
 
             {product.rating > 0 && (
-              <div className="flex items-center gap-1 text-[#8C6D32] font-semibold text-[11px]">
-                <Star className="w-3 h-3 fill-[#C5A872] text-[#C5A872]" />
+              <div className="flex items-center gap-0.5 sm:gap-1 text-[#8C6D32] font-semibold text-[10px] sm:text-[11px] shrink-0">
+                <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-[#C5A872] text-[#C5A872]" />
                 <span>{product.rating}</span>
                 {product.reviewCount > 0 && (
-                  <span className="text-muted-foreground font-normal text-[10px]">
+                  <span className="hidden sm:inline text-muted-foreground font-normal text-[10px]">
                     ({product.reviewCount})
                   </span>
                 )}
@@ -201,15 +201,15 @@ export function ProductCard({ product }: ProductCardProps) {
 
           {/* Product Title: Clean, recognizable & fixed height for perfect horizontal row alignment */}
           <Link href={`/product/${product.slug}`} className="block group/title">
-            <div className="h-11 sm:h-12 flex items-center">
-              <h3 className="font-serif font-bold text-forest-950 text-sm sm:text-base leading-snug group-hover/title:text-forest-700 transition-colors line-clamp-2">
+            <div className="h-9 sm:h-12 flex items-center">
+              <h3 className="font-serif font-bold text-forest-950 text-xs sm:text-base leading-snug group-hover/title:text-forest-700 transition-colors line-clamp-2">
                 {getCardTitle(product.name, product.slug)}
               </h3>
             </div>
           </Link>
 
-          {/* Short description: Uniform 2-line height */}
-          <div className="h-9 sm:h-10 mt-1 overflow-hidden">
+          {/* Short description: Uniform 2-line height on tablet/desktop */}
+          <div className="hidden sm:block h-10 mt-1 overflow-hidden">
             <p className="text-xs text-forest-900/65 line-clamp-2 leading-relaxed font-light">
               {product.shortDesc}
             </p>
@@ -217,20 +217,20 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* Pinned Price and Add to Bag Section */}
-        <div className="pt-3.5 mt-auto border-t border-[#F0ECE4] flex items-center justify-between gap-2">
+        <div className="pt-2.5 sm:pt-3.5 mt-2 sm:mt-auto border-t border-[#F0ECE4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex flex-col">
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-base sm:text-lg font-bold text-forest-950">
+            <div className="flex items-baseline gap-1.5 flex-wrap">
+              <span className="text-sm sm:text-lg font-bold text-forest-950">
                 {formatPrice(product.salePrice)}
               </span>
               {product.mrp > product.salePrice && (
-                <span className="text-xs text-muted-foreground line-through">
+                <span className="text-[10px] sm:text-xs text-muted-foreground line-through">
                   {formatPrice(product.mrp)}
                 </span>
               )}
             </div>
             {product.variants.length > 0 && (
-              <span className="text-[10px] text-[#55755A] font-medium tracking-wide">
+              <span className="text-[9px] sm:text-[10px] text-[#55755A] font-medium tracking-wide">
                 Net Wt: {product.variants[0].title}
               </span>
             )}
@@ -239,7 +239,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <button
             onClick={handleAddToCart}
             disabled={product.stock <= 0}
-            className={`py-2 px-3.5 sm:px-4 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm active:scale-95 shrink-0 ${
+            className={`w-full sm:w-auto justify-center py-2 px-3 sm:px-4 rounded-full text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm active:scale-95 shrink-0 ${
               product.stock <= 0
                 ? "bg-gray-100 text-gray-400 cursor-not-allowed"
                 : addedAnimation
@@ -258,7 +258,8 @@ export function ProductCard({ product }: ProductCardProps) {
             ) : (
               <>
                 <ShoppingBag className="w-3.5 h-3.5 text-[#D8C7A3]" />
-                <span>Add to Bag</span>
+                <span className="sm:hidden">Add</span>
+                <span className="hidden sm:inline">Add to Bag</span>
               </>
             )}
           </button>

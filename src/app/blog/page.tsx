@@ -38,6 +38,7 @@ export default function BlogListingPage() {
                 alt={blogs[0].title}
                 fill
                 priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>
@@ -94,6 +95,7 @@ export default function BlogListingPage() {
                   src={blog.coverImage}
                   alt={blog.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover"
                 />
                 <div className="absolute top-3 left-3 bg-[#18231C]/90 text-[#D8B980] text-[10px] font-medium px-3 py-0.5 rounded-full uppercase backdrop-blur-md border border-[#C5A872]/20 shadow-sm">

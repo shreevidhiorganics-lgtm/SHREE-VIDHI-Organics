@@ -195,6 +195,7 @@ export function CartDrawer() {
                     }
                     alt={item.product.name}
                     fill
+                    sizes="80px"
                     className="object-contain p-1 object-center"
                   />
                 </div>

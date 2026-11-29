@@ -72,7 +72,13 @@ export const metadata: Metadata = {
     description: "Pure Ayurvedic haircare, skincare, and superfoods from Varanasi.",
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/pictures/brand/shreevidhi_icon.png", type: "image/png" },
+    ],
+    shortcut: ["/pictures/brand/shreevidhi_icon.png"],
+    apple: [
+      { url: "/pictures/brand/shreevidhi_icon.png", type: "image/png" },
+    ],
   },
   verification: {
     google: "SS0a4Zefe-dscBs8SzT4BqLWAOIkGXKA5zUhxgbWkYE",

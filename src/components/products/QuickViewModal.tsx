@@ -70,6 +70,7 @@ export function QuickViewModal() {
               src={images[selectedImageIdx]?.url || images[0].url}
               alt={quickViewProduct.name}
               fill
+              sizes="(max-width: 768px) 100vw, 400px"
               className="object-contain p-4 object-center"
             />
           </div>
