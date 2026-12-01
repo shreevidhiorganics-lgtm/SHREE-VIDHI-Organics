@@ -18,17 +18,17 @@ export const categories: Category[] = [
     slug: "hair-care",
     description: "Time-tested Ayurvedic herbs to strengthen roots, control hair fall, and restore natural shine.",
     image: "/pictures/products/kapur-kachri.png",
-    isFeatured: true,
-    productCount: 9,
+    "isFeatured": true,
+    "productCount": 10,
   },
   {
-    id: "cat-skin",
-    name: "Skin Care",
-    slug: "skin-care",
-    description: "Pure botanical powders, wild turmeric, and gentle clays for healthy, glowing skin without harsh chemicals.",
-    image: "/pictures/products/chandan-powder.png",
-    isFeatured: true,
-    productCount: 8,
+    "id": "cat-skin",
+    "name": "Skin Care",
+    "slug": "skin-care",
+    "description": "Pure botanical powders, wild turmeric, and gentle clays for healthy, glowing skin without harsh chemicals.",
+    "image": "/pictures/products/chandan-powder.png",
+    "isFeatured": true,
+    "productCount": 9,
   },
   {
     id: "cat-facepacks",
@@ -55,7 +55,7 @@ export const categories: Category[] = [
     description: "Pure Himalayan Sea Buckthorn pulp and botanical wellness blends formulated to support immunity, vitality, and cellular rejuvenation.",
     image: "/pictures/products/seabuckthorn-pulp.png",
     isFeatured: true,
-    productCount: 2,
+    productCount: 3,
   },
   {
     id: "cat-bestsellers",
@@ -1988,6 +1988,181 @@ export const products: Product[] = [
       }
     ],
     "createdAt": "2026-02-14T11:00:00+05:30"
+  },
+  {
+    "id": "prod-shikakai-powder",
+    "sku": "SVO-SHK-100",
+    "name": "Shree Vidhi Pure Shikakai Powder - Natural Hair Cleanser & Detangler (100g)",
+    "slug": "shree-vidhi-shikakai-powder-100g",
+    "categoryId": "cat-hair",
+    "categoryName": "Hair Care",
+    "shortDesc": "Known as 'fruit for hair,' 100% pure Shikakai powder gently cleanses the scalp, detangles hair, reduces hair fall, and adds natural shine.",
+    "description": "Known as \"fruit for hair,\" Shikakai (Acacia concinna) is a traditional Ayurvedic natural cleanser that gently purifies the scalp without stripping natural oils. It detangles hair, adds a healthy shine, strengthens roots, and promotes overall scalp health as a chemical-free alternative to harsh shampoos.\n\n**Purity Guarantee:** 100% Pure Acacia Concinna Powder • No Sulfates or Parabens. Net Quantity: 100 GM.",
+    "keyBenefits": [
+      "Gently cleanses hair and scalp without stripping natural oils",
+      "Naturally detangles hair and adds lasting bounce and shine",
+      "Helps reduce hair fall and supports overall scalp health",
+      "100% pure chemical-free alternative to synthetic shampoos"
+    ],
+    "ingredientsText": "100% Pure Sun-Dried Shikakai (Acacia concinna) Pods Powder.",
+    "howToUse": "Mix 2–3 tablespoons of Shikakai powder with warm water (or Amla/Reetha infusion) to form a smooth paste. Apply to wet scalp and hair, massage gently, leave for 5–10 minutes, and rinse thoroughly.",
+    "whoItIsFor": "Anyone seeking a gentle, chemical-free herbal hair cleanser to reduce hair fall, detangle strands, and restore scalp balance.",
+    "storageInfo": "Store in an airtight container in a cool, dry place away from moisture.",
+    "shippingInfo": "Dispatched within 24 hours. Flat ₹49 express shipping across India.",
+    "returnInfo": "100% Quality guarantee.",
+    "mrp": 199,
+    "salePrice": 179,
+    "stock": 50,
+    "lowStockAlert": 10,
+    "isFeatured": true,
+    "isBestseller": false,
+    "isNewArrival": true,
+    "isAddOn": false,
+    "rating": 4.9,
+    "reviewCount": 18,
+    "status": "PUBLISHED",
+    "metaTitle": "Pure Shikakai Powder 100g | Shree Vidhi Organics",
+    "metaDescription": "100% pure Ayurvedic Shikakai powder for natural hair cleansing, detangling, and hair fall control. 100g pack.",
+    "images": [
+      {
+        "id": "img-shk-1",
+        "url": "/pictures/products/shikakai-powder.png",
+        "alt": "Shree Vidhi Pure Shikakai Powder 100g Pouch",
+        "isPrimary": true,
+        "displayOrder": 1
+      }
+    ],
+    "variants": [
+      {
+        "id": "var-shk-100",
+        "productId": "prod-shikakai-powder",
+        "title": "100g",
+        "size": "100g",
+        "mrp": 199,
+        "price": 179,
+        "stock": 50
+      }
+    ],
+    "createdAt": "2026-12-01T17:45:00+05:30"
+  },
+  {
+    "id": "prod-aloe-vera-gel-neem-tulsi",
+    "sku": "SVO-AVNT-200",
+    "name": "Shree Vidhi 100% Pure Aloe Vera Gel + Neem & Tulsi for Skin & Hair (200ml)",
+    "slug": "shree-vidhi-aloe-vera-gel-neem-tulsi-200ml",
+    "categoryId": "cat-skin",
+    "categoryName": "Skin Care",
+    "shortDesc": "Hydrating Aloe Vera Gel enriched with antibacterial Neem and purifying Tulsi extracts to soothe skin, calm breakouts, and nourish hair.",
+    "description": "This soothing gel combines pure Aloe Vera juice to hydrate, smooth, and promote skin healing with Neem extract for antibacterial and antifungal protection and Tulsi extract to purify pores and help reduce breakouts. Ideal for daily skincare, soothing irritation, and lightweight hair & scalp hydration.\n\n**Purity Guarantee:** Enriched with Pure Aloe Vera, Neem & Tulsi • Net Quantity: 200 ML.",
+    "keyBenefits": [
+      "Deeply hydrates, cools, and calms irritated or sun-exposed skin",
+      "Neem extract offers natural antibacterial and antifungal protection",
+      "Tulsi extract purifies pores and helps reduce acne breakouts",
+      "Lightweight, non-sticky formula suitable for all skin and hair types"
+    ],
+    "ingredientsText": "Aloe Vera Juice, Neem Extract, Tulsi Extract, Carbomer, DMDM Hydantoin, Fragrance.",
+    "howToUse": "Apply a generous amount onto clean face, body, or scalp and massage gently until absorbed. Can be used daily as a moisturizer, soothing gel, or hair serum.",
+    "whoItIsFor": "Ideal for oily, acne-prone, or sensitive skin needing cooling hydration, and for scalp soothing.",
+    "storageInfo": "Store in a cool, dry place away from direct sunlight.",
+    "shippingInfo": "Dispatched within 24 hours. Flat ₹49 express shipping across India.",
+    "returnInfo": "100% Quality guarantee.",
+    "mrp": 299,
+    "salePrice": 249,
+    "stock": 50,
+    "lowStockAlert": 10,
+    "isFeatured": true,
+    "isBestseller": false,
+    "isNewArrival": true,
+    "isAddOn": true,
+    "rating": 4.92,
+    "reviewCount": 24,
+    "status": "PUBLISHED",
+    "metaTitle": "Aloe Vera Gel Neem & Tulsi 200ml | Shree Vidhi Organics",
+    "metaDescription": "Pure Aloe Vera Gel enriched with Neem and Tulsi extracts for clear, hydrated skin and healthy hair. 200ml.",
+    "images": [
+      {
+        "id": "img-avnt-1",
+        "url": "/pictures/products/aloe-vera-gel-neem-tulsi.png",
+        "alt": "Shree Vidhi Aloe Vera Gel Neem & Tulsi 200ml Front",
+        "isPrimary": true,
+        "displayOrder": 1
+      },
+      {
+        "id": "img-avnt-2",
+        "url": "/pictures/products/aloe-vera-gel-neem-tulsi-back.png",
+        "alt": "Shree Vidhi Aloe Vera Gel Neem & Tulsi 200ml Back Label",
+        "isPrimary": false,
+        "displayOrder": 2
+      }
+    ],
+    "variants": [
+      {
+        "id": "var-avnt-200",
+        "productId": "prod-aloe-vera-gel-neem-tulsi",
+        "title": "200ml",
+        "size": "200ml",
+        "mrp": 299,
+        "price": 249,
+        "stock": 50
+      }
+    ],
+    "createdAt": "2026-12-01T17:45:00+05:30"
+  },
+  {
+    "id": "prod-ashwagandha-capsules",
+    "sku": "SVO-ASH-060",
+    "name": "Shree Vidhi Ashwagandha Capsules - Stress Relief, Energy & Vitality (60 Capsules)",
+    "slug": "shree-vidhi-ashwagandha-capsules-60",
+    "categoryId": "cat-wellness",
+    "categoryName": "Wellness & Superfoods",
+    "shortDesc": "Time-honoured Ayurvedic adaptogen capsules formulated to relieve stress, support restful sleep, and build natural stamina, strength, and vitality.",
+    "description": "Ashwagandha (Withania somnifera) is a time-honoured Ayurvedic adaptogen that helps the body handle everyday physical and mental stress, supporting a calm, focused mind and more restful sleep. It also helps fight fatigue and build stamina, strength, and overall vitality, making it an ideal daily companion for an active lifestyle.\n\n**Purity Guarantee:** 100% Pure Ayurvedic Adaptogen • Net Quantity: 60 Capsules.",
+    "keyBenefits": [
+      "Helps the body manage everyday physical and mental stress",
+      "Supports a calm, focused mind and more restful sleep",
+      "Fights fatigue and promotes natural stamina, strength, and vitality",
+      "Supports overall immunity and balanced daily wellness"
+    ],
+    "ingredientsText": "Pure Ashwagandha (Withania somnifera) Root Extract / Powder Capsules.",
+    "howToUse": "Take 1–2 capsules daily with lukewarm water or milk after meals, or as directed by your healthcare professional.",
+    "whoItIsFor": "Adults seeking natural stress relief, better sleep quality, sustained daily energy, and holistic vitality.",
+    "storageInfo": "Keep bottle tightly closed in a cool, dry place away from direct sunlight.",
+    "shippingInfo": "Dispatched within 24 hours. Flat ₹49 express shipping across India.",
+    "returnInfo": "100% Quality guarantee.",
+    "mrp": 599,
+    "salePrice": 399,
+    "stock": 50,
+    "lowStockAlert": 10,
+    "isFeatured": true,
+    "isBestseller": false,
+    "isNewArrival": true,
+    "isAddOn": false,
+    "rating": 4.95,
+    "reviewCount": 31,
+    "status": "PUBLISHED",
+    "metaTitle": "Ashwagandha Capsules 60 Count | Shree Vidhi Organics",
+    "metaDescription": "Pure Ayurvedic Ashwagandha capsules for stress relief, restful sleep, stamina, and vitality. 60 capsules.",
+    "images": [
+      {
+        "id": "img-ash-1",
+        "url": "/pictures/products/ashwagandha-capsules.png",
+        "alt": "Shree Vidhi Ashwagandha 60 Capsules Bottle",
+        "isPrimary": true,
+        "displayOrder": 1
+      }
+    ],
+    "variants": [
+      {
+        "id": "var-ash-060",
+        "productId": "prod-ashwagandha-capsules",
+        "title": "60 Capsules",
+        "size": "60 Capsules",
+        "mrp": 599,
+        "price": 399,
+        "stock": 50
+      }
+    ],
+    "createdAt": "2026-12-01T17:45:00+05:30"
   }
 ];
 
