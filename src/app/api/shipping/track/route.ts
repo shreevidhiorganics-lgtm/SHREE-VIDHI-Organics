@@ -20,25 +20,31 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const orderNumber = searchParams.get("orderNumber")?.trim();
     const awb = searchParams.get("awb")?.trim();
+    const lookupRef = orderNumber || awb;
 
-    if (!orderNumber && !awb) {
+    if (!lookupRef) {
       return NextResponse.json(
         { error: "Order Number or Tracking Number is required." },
         { status: 400 }
       );
     }
 
-    // Lookup order by orderNumber or trackingNumber
-    let order = orderNumber ? dataStore.getOrderById(orderNumber) : null;
-    if (!order && awb) {
-      const allOrders = dataStore.getOrders();
-      order = allOrders.find((o) => o.trackingNumber === awb) || null;
-    }
+    // Lookup order by orderNumber, order ID, trackingNumber (AWB), or Shiprocket order ID
+    const cleanRef = lookupRef.toLowerCase();
+    const allOrders = dataStore.getOrders();
+    const order =
+      allOrders.find(
+        (o) =>
+          o.orderNumber.toLowerCase() === cleanRef ||
+          o.id.toLowerCase() === cleanRef ||
+          (o.trackingNumber && o.trackingNumber.toLowerCase() === cleanRef) ||
+          (o.shiprocketOrderId && String(o.shiprocketOrderId).toLowerCase() === cleanRef)
+      ) || null;
 
     if (!order) {
       return NextResponse.json(
         {
-          error: `No record found for "${orderNumber || awb}". Please check your order reference.`,
+          error: `No record found for "${lookupRef}". Please check your order reference or AWB number.`,
         },
         { status: 404 }
       );
@@ -62,10 +68,12 @@ export async function GET(req: NextRequest) {
           state: order.shippingAddress.state,
           pinCode: order.shippingAddress.pinCode ? `${order.shippingAddress.pinCode.slice(0, 3)}***` : "",
         },
-        items: order.items.map((i) => ({
+        items: order.items.map((i, idx) => ({
+          id: i.id || `item-${idx}`,
           productName: i.productName,
           quantity: i.quantity,
           variantTitle: i.variantTitle,
+          total: typeof i.total === "number" ? i.total : (i.price || 0) * (i.quantity || 1),
         })),
       },
     });

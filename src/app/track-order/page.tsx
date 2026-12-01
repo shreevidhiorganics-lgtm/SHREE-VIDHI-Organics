@@ -31,7 +31,7 @@ const TIMELINE_STEPS: { status: OrderStatus; label: string; desc: string }[] = [
 
 function TrackOrderContent() {
   const searchParams = useSearchParams();
-  const initialOrderNumber = searchParams.get("orderNumber") || "";
+  const initialOrderNumber = searchParams.get("orderNumber") || searchParams.get("awb") || "";
 
   const [orderQuery, setOrderQuery] = useState(initialOrderNumber);
   const [searchedOrder, setSearchedOrder] = useState<Order | null>(null);
@@ -234,53 +234,60 @@ function TrackOrderContent() {
                 Dispatch & Delivery Timeline
               </h3>
 
-              <div className="relative pl-7 sm:pl-9 space-y-8 before:absolute before:left-3 sm:before:left-4 before:top-3 before:bottom-3 before:w-[1px] before:bg-[#EDE7DD]">
-                {TIMELINE_STEPS.map((step, idx) => {
-                  const isCompleted = idx <= currentStepIdx;
-                  const isCurrent = idx === currentStepIdx;
+              {trackingResult.status === "CANCELLED" ? (
+                <div className="p-4 bg-[#FAF0ED] border border-[#F2D7CE] rounded-2xl text-xs text-[#A64F35] flex items-center gap-2.5">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>This order has been cancelled. If a payment was captured, refunds are processed within 5–7 business days.</span>
+                </div>
+              ) : (
+                <div className="relative pl-7 sm:pl-9 space-y-8 before:absolute before:left-3 sm:before:left-4 before:top-3 before:bottom-3 before:w-[1px] before:bg-[#EDE7DD]">
+                  {TIMELINE_STEPS.map((step, idx) => {
+                    const isCompleted = idx <= currentStepIdx;
+                    const isCurrent = idx === currentStepIdx;
 
-                  return (
-                    <div key={step.status} className="relative flex items-start gap-4">
-                      {/* Step Circle */}
-                      <div
-                        className={`absolute -left-7 sm:-left-9 w-6 sm:w-8 h-6 sm:h-8 rounded-full flex items-center justify-center transition-all ${
-                          isCompleted
-                            ? "bg-[#18231C] text-[#FAF8F5] border border-[#C5A872] ring-4 ring-[#C5A872]/20 shadow-[0_0_12px_rgba(197,168,114,0.3)]"
-                            : "bg-[#18231C]/10 text-[#6C766F] border border-[#18231C]/20"
-                        }`}
-                      >
-                        {isCompleted ? (
-                          <CheckCircle2 className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#D8B980]" />
-                        ) : (
-                          <span className="text-[10px] font-medium">{idx + 1}</span>
-                        )}
-                      </div>
-
-                      <div className="space-y-0.5">
-                        <div className="flex items-center gap-2">
-                          <h4
-                            className={`font-serif text-sm sm:text-base font-normal ${
-                              isCurrent
-                                ? "text-[#1C3F26] font-medium"
-                                : isCompleted
-                                ? "text-[#18231C]"
-                                : "text-[#9DA69F]"
-                            }`}
-                          >
-                            {step.label}
-                          </h4>
-                          {isCurrent && (
-                            <span className="bg-[#F7F3E9] text-[#8C6D32] border border-[#EDE5D3] text-[9px] font-medium px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                              Current Status
-                            </span>
+                    return (
+                      <div key={step.status} className="relative flex items-start gap-4">
+                        {/* Step Circle */}
+                        <div
+                          className={`absolute -left-7 sm:-left-9 w-6 sm:w-8 h-6 sm:h-8 rounded-full flex items-center justify-center transition-all ${
+                            isCompleted
+                              ? "bg-[#18231C] text-[#FAF8F5] border border-[#C5A872] ring-4 ring-[#C5A872]/20 shadow-[0_0_12px_rgba(197,168,114,0.3)]"
+                              : "bg-[#18231C]/10 text-[#6C766F] border border-[#18231C]/20"
+                          }`}
+                        >
+                          {isCompleted ? (
+                            <CheckCircle2 className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#D8B980]" />
+                          ) : (
+                            <span className="text-[10px] font-medium">{idx + 1}</span>
                           )}
                         </div>
-                        <p className="text-xs text-[#6C766F] font-light">{step.desc}</p>
+
+                        <div className="space-y-0.5">
+                          <div className="flex items-center gap-2">
+                            <h4
+                              className={`font-serif text-sm sm:text-base font-normal ${
+                                isCurrent
+                                  ? "text-[#1C3F26] font-medium"
+                                  : isCompleted
+                                  ? "text-[#18231C]"
+                                  : "text-[#9DA69F]"
+                              }`}
+                            >
+                              {step.label}
+                            </h4>
+                            {isCurrent && (
+                              <span className="bg-[#F7F3E9] text-[#8C6D32] border border-[#EDE5D3] text-[9px] font-medium px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                                Current Status
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-[#6C766F] font-light">{step.desc}</p>
+                        </div>
                       </div>
-                    </div>
-                  );
-                })}
-              </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             {/* Live Checkpoint Scans */}
@@ -313,15 +320,17 @@ function TrackOrderContent() {
                 Ordered Formulations ({searchedOrder.items.length})
               </h4>
               <div className="divide-y divide-[#F0ECE4]">
-                {searchedOrder.items.map((item) => (
-                  <div key={item.id} className="py-3 flex items-center justify-between text-xs">
+                {searchedOrder.items.map((item, idx) => (
+                  <div key={item.id || idx} className="py-3 flex items-center justify-between text-xs">
                     <div>
                       <span className="font-medium text-[#18231C]">{item.productName}</span>
                       <span className="text-[#6C766F] block font-light">
                         Qty: {item.quantity} {item.variantTitle && `• ${item.variantTitle}`}
                       </span>
                     </div>
-                    <span className="font-medium text-[#1C3F26]">{formatPrice(item.total)}</span>
+                    <span className="font-medium text-[#1C3F26]">
+                      {typeof item.total === "number" ? formatPrice(item.total) : "—"}
+                    </span>
                   </div>
                 ))}
               </div>

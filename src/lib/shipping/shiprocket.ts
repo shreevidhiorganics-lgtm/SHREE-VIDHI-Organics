@@ -220,23 +220,37 @@ export async function trackShiprocketOrder(
 ): Promise<TrackingResult> {
   const token = await getShiprocketAuthToken();
   const awb = order.trackingNumber || `SVO-AWB-${order.orderNumber}`;
+  const maskedPin = order.shippingAddress.pinCode
+    ? `${order.shippingAddress.pinCode.slice(0, 3)}***`
+    : "";
+  const maskedDestination = `${order.shippingAddress.city}, ${order.shippingAddress.state}${maskedPin ? ` (${maskedPin})` : ""}`;
 
-  // If live Shiprocket is connected, query the tracking endpoint
-  if (token && order.trackingNumber) {
+  const hasRealAwb = Boolean(
+    order.trackingNumber &&
+      !order.trackingNumber.startsWith("SVO-EXP-") &&
+      !order.trackingNumber.startsWith("SR-")
+  );
+
+  // If live Shiprocket is connected, query by real AWB or shipment ID
+  if (token && (hasRealAwb || order.shiprocketShipmentId)) {
     try {
-      const response = await fetch(
-        `${SHIPROCKET_BASE_URL}/courier/track/awb/${order.trackingNumber}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const trackUrl = hasRealAwb
+        ? `${SHIPROCKET_BASE_URL}/courier/track/awb/${encodeURIComponent(order.trackingNumber!)}`
+        : `${SHIPROCKET_BASE_URL}/courier/track/shipment/${encodeURIComponent(String(order.shiprocketShipmentId))}`;
+
+      const response = await fetch(trackUrl, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       if (response.ok) {
         const data = await response.json();
-        const track = data?.tracking_data?.shipment_track?.[0];
-        const rawActivities = data?.tracking_data?.shipment_track_activities || [];
+        const trackingNode =
+          data?.tracking_data ||
+          (order.shiprocketShipmentId ? data?.[String(order.shiprocketShipmentId)]?.tracking_data : undefined);
+        const track = trackingNode?.shipment_track?.[0];
+        const rawActivities = trackingNode?.shipment_track_activities || [];
 
         if (track) {
           const scans: TrackingScan[] = rawActivities.map((act: any) => ({
@@ -251,6 +265,7 @@ export async function trackShiprocketOrder(
             "OUT FOR DELIVERY": "OUT_FOR_DELIVERY",
             DELIVERED: "DELIVERED",
             CANCELED: "CANCELLED",
+            CANCELLED: "CANCELLED",
             RTO: "CANCELLED",
           };
 
@@ -258,13 +273,13 @@ export async function trackShiprocketOrder(
 
           return {
             orderNumber: order.orderNumber,
-            trackingNumber: track.awb_code || order.trackingNumber,
-            courierName: track.courier_name || order.courierName || "Delhivery / Blue Dart",
+            trackingNumber: track.awb_code || order.trackingNumber || awb,
+            courierName: track.courier_name || order.courierName || "Shiprocket Express Partner",
             status: mappedStatus,
-            currentStatusText: track.current_status || "In Transit",
-            trackingUrl: `https://shiprocket.co/tracking/${track.awb_code || order.trackingNumber}`,
+            currentStatusText: track.current_status || getStatusHeadline(mappedStatus),
+            trackingUrl: `https://shiprocket.co/tracking/${track.awb_code || order.trackingNumber || awb}`,
             origin: "Varanasi Apothecary Hub, Uttar Pradesh (221010)",
-            destination: `${order.shippingAddress.city}, ${order.shippingAddress.state} (${order.shippingAddress.pinCode})`,
+            destination: maskedDestination,
             estimatedDelivery: track.edd || getEstimatedDeliveryDate(order.createdAt),
             scans: scans.length > 0 ? scans : generateFallbackScans(order),
             itemsCount: order.items.reduce((sum, it) => sum + it.quantity, 0),
@@ -280,12 +295,12 @@ export async function trackShiprocketOrder(
   return {
     orderNumber: order.orderNumber,
     trackingNumber: awb,
-    courierName: order.courierName || "Blue Dart Express Logistics (Shiprocket Air)",
+    courierName: order.courierName || "Shiprocket Express Logistics",
     status: order.status,
     currentStatusText: getStatusHeadline(order.status),
     trackingUrl: order.trackingUrl || `https://shiprocket.co/tracking/${awb}`,
     origin: "Varanasi Apothecary Hub, Uttar Pradesh (221010)",
-    destination: `${order.shippingAddress.city}, ${order.shippingAddress.state} (${order.shippingAddress.pinCode})`,
+    destination: maskedDestination,
     estimatedDelivery: order.estimatedDelivery || getEstimatedDeliveryDate(order.createdAt),
     scans: generateFallbackScans(order),
     itemsCount: order.items.reduce((sum, it) => sum + it.quantity, 0),
@@ -443,6 +458,14 @@ function generateFallbackScans(order: Order): TrackingScan[] {
       date: new Date(orderTime + 65 * 3600 * 1000).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }),
       activity: "Sacred formulations delivered safely to customer",
       location: `${order.shippingAddress.city}, ${order.shippingAddress.state}`,
+    });
+  }
+
+  if (order.status === "CANCELLED") {
+    scans.unshift({
+      date: new Date(order.updatedAt || orderTime).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }),
+      activity: "Order cancelled",
+      location: "Shree Vidhi Organics, Varanasi",
     });
   }
 
