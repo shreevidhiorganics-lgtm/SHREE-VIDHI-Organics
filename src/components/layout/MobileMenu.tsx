@@ -51,7 +51,7 @@ export function MobileMenu() {
         <div className="p-4 sm:p-5 border-b border-[#EDE7DD] flex items-center justify-between bg-white">
           <div className="flex items-center gap-2.5">
             <Image
-              src="/pictures/brand/shreevidhi_logo.png"
+              src="/pictures/brand/shreevidhi_logo.webp"
               alt="Shree Vidhi Organics"
               height={36}
               width={140}
@@ -111,35 +111,35 @@ export function MobileMenu() {
                     View Entire Catalog
                   </Link>
                   <Link
-                    href="/shop?category=hair-care"
+                    href="/shop/hair-care"
                     onClick={closeMobileMenu}
                     className="block py-1 hover:text-[#8C6D32]"
                   >
                     Hair Care Rituals
                   </Link>
                   <Link
-                    href="/shop?category=skin-care"
+                    href="/shop/skin-care"
                     onClick={closeMobileMenu}
                     className="block py-1 hover:text-[#8C6D32]"
                   >
                     Botanical Skin Care
                   </Link>
                   <Link
-                    href="/shop?category=ubtan-face-packs"
+                    href="/shop/ubtan-face-packs"
                     onClick={closeMobileMenu}
                     className="block py-1 hover:text-[#8C6D32]"
                   >
                     Vedic Ubtan & Lepana
                   </Link>
                   <Link
-                    href="/shop?category=herbal-powders"
+                    href="/shop/herbal-powders"
                     onClick={closeMobileMenu}
                     className="block py-1 hover:text-[#8C6D32]"
                   >
                     Single Herbal Powders
                   </Link>
                   <Link
-                    href="/shop?category=wellness"
+                    href="/shop/wellness"
                     onClick={closeMobileMenu}
                     className="block py-1 hover:text-[#8C6D32]"
                   >
@@ -150,7 +150,7 @@ export function MobileMenu() {
             </div>
 
             <Link
-              href="/shop?category=best-sellers"
+              href="/shop/best-sellers"
               onClick={closeMobileMenu}
               className="flex items-center justify-between py-2.5 font-medium text-xs sm:text-sm text-forest-950 border-b border-[#EDE7DD]"
             >

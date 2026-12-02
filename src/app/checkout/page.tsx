@@ -734,7 +734,7 @@ export default function CheckoutPage() {
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="relative w-11 h-11 rounded-xl bg-white p-1 border border-[#EDE7DD] shrink-0 overflow-hidden flex items-center justify-center">
                     <Image
-                      src="/pictures/products/seabuckthorn-pulp.png"
+                      src="/pictures/products/seabuckthorn-pulp.webp"
                       alt="Sea Buckthorn Pulp Add-on"
                       width={38}
                       height={38}

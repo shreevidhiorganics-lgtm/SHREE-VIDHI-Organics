@@ -42,18 +42,6 @@ export function CartDrawer() {
 
   const [couponInput, setCouponInput] = useState("");
   const [couponError, setCouponError] = useState("");
-  const [freeShippingThreshold, setFreeShippingThreshold] = useState(499);
-
-  useEffect(() => {
-    fetch("/api/settings")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data?.settings?.freeShippingThreshold) {
-          setFreeShippingThreshold(Number(data.settings.freeShippingThreshold));
-        }
-      })
-      .catch(() => {});
-  }, []);
 
   const seaBuckthornProduct = allCatalogProducts.find(
     (p) => p.id === "prod-seabuckthorn-pulp" || p.slug.includes("sea-buckthorn")
@@ -78,9 +66,6 @@ export function CartDrawer() {
   const discount = getDiscount();
   const shippingFee = getShippingFee();
   const total = getTotal();
-
-  const progressPercent = Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100));
-  const amountNeeded = Math.max(0, freeShippingThreshold - subtotal);
 
   const handleApplyCoupon = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -293,7 +278,7 @@ export function CartDrawer() {
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="relative w-11 h-11 rounded-xl bg-white p-1 border border-[#EDE7DD] shrink-0 overflow-hidden flex items-center justify-center">
                     <Image
-                      src="/pictures/products/seabuckthorn-pulp.png"
+                      src="/pictures/products/seabuckthorn-pulp.webp"
                       alt="Sea Buckthorn Pulp Add-on"
                       width={38}
                       height={38}

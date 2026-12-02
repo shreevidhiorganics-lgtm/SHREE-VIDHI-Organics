@@ -82,7 +82,7 @@ export function Footer() {
           <div className="lg:col-span-2 space-y-4">
             <Link href="/" className="flex items-center">
               <Image
-                src="/pictures/brand/shreevidhi_logo.png"
+                src="/pictures/brand/shreevidhi_logo.webp"
                 alt="Shree Vidhi Organics"
                 height={44}
                 width={205}
@@ -145,32 +145,32 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-xs sm:text-sm text-[#B4ADA1] font-light">
               <li>
-                <Link href="/shop?category=hair-care" className="hover:text-[#D8C7A3] transition-colors">
+                <Link href="/shop/hair-care" className="hover:text-[#D8C7A3] transition-colors">
                   Hair Care Rituals
                 </Link>
               </li>
               <li>
-                <Link href="/shop?category=skin-care" className="hover:text-[#D8C7A3] transition-colors">
+                <Link href="/shop/skin-care" className="hover:text-[#D8C7A3] transition-colors">
                   Botanical Skin Care
                 </Link>
               </li>
               <li>
-                <Link href="/shop?category=ubtan-face-packs" className="hover:text-[#D8C7A3] transition-colors">
+                <Link href="/shop/ubtan-face-packs" className="hover:text-[#D8C7A3] transition-colors">
                   Vedic Ubtan & Lepana
                 </Link>
               </li>
               <li>
-                <Link href="/shop?category=herbal-powders" className="hover:text-[#D8C7A3] transition-colors">
+                <Link href="/shop/herbal-powders" className="hover:text-[#D8C7A3] transition-colors">
                   Single Herbal Powders
                 </Link>
               </li>
               <li>
-                <Link href="/shop?category=wellness" className="hover:text-[#D8C7A3] transition-colors">
+                <Link href="/shop/wellness" className="hover:text-[#D8C7A3] transition-colors">
                   Himalayan Superfoods
                 </Link>
               </li>
               <li>
-                <Link href="/shop?category=best-sellers" className="hover:text-[#D8C7A3] transition-colors">
+                <Link href="/shop/best-sellers" className="hover:text-[#D8C7A3] transition-colors">
                   Best Sellers
                 </Link>
               </li>

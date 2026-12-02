@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { permanentRedirect } from "next/navigation";
 import { dataStore } from "@/lib/db/data-store";
 import { ensureDatabaseHydrated } from "@/lib/db/server-sync";
 import { ShopClient } from "@/components/shop/ShopClient";
@@ -50,21 +51,22 @@ export async function generateMetadata({
 
 export default async function ShopPage({ searchParams }: ShopPageProps) {
   await ensureDatabaseHydrated();
-  const products = dataStore
-    .getProducts()
-    .filter((p) => p.status === "PUBLISHED");
-
   const categorySlug = searchParams?.category;
   const activeCat = categorySlug
     ? dataStore.getCategories().find((c) => c.slug === categorySlug)
     : undefined;
 
+  if (activeCat) {
+    permanentRedirect(`/shop/${activeCat.slug}`);
+  }
+
+  const products = dataStore
+    .getProducts()
+    .filter((p) => p.status === "PUBLISHED");
+
   const breadcrumbs = [
     { name: "Home", url: "/" },
     { name: "Shop", url: "/shop" },
-    ...(activeCat
-      ? [{ name: activeCat.name, url: `/shop?category=${activeCat.slug}` }]
-      : []),
   ];
 
   return (

@@ -17,7 +17,19 @@ import { categories } from "@/lib/data/initial-data";
 import { Product } from "@/types";
 import { formatPrice } from "@/lib/utils";
 
-function ShopContent({ initialProducts }: { initialProducts: Product[] }) {
+interface ShopClientProps {
+  initialProducts: Product[];
+  initialCategory?: string;
+  categoryTitle?: string;
+  categoryDescription?: string;
+}
+
+function ShopContent({
+  initialProducts,
+  initialCategory,
+  categoryTitle,
+  categoryDescription,
+}: ShopClientProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [allProducts, setAllProducts] = useState<Product[]>(initialProducts);
@@ -33,8 +45,8 @@ function ShopContent({ initialProducts }: { initialProducts: Product[] }) {
       .catch(() => {});
   }, []);
 
-  // Read URL search params
-  const activeCategory = searchParams.get("category") || "all";
+  // Read URL path / search params
+  const activeCategory = initialCategory || searchParams.get("category") || "all";
   const activeSort = searchParams.get("sort") || "featured";
   const activeSearch = searchParams.get("search") || "";
 
@@ -101,17 +113,15 @@ function ShopContent({ initialProducts }: { initialProducts: Product[] }) {
           return 0;
       }
     });
-  }, [selectedCategory, activeSearch, maxPrice, inStockOnly, sortBy]);
+  }, [allProducts, selectedCategory, activeSearch, maxPrice, inStockOnly, sortBy]);
 
   const handleCategoryChange = (slug: string) => {
     setSelectedCategory(slug);
     const params = new URLSearchParams(searchParams.toString());
-    if (slug === "all") {
-      params.delete("category");
-    } else {
-      params.set("category", slug);
-    }
-    router.push(`/shop?${params.toString()}`);
+    params.delete("category");
+    const qs = params.toString();
+    const basePath = slug === "all" ? "/shop" : `/shop/${slug}`;
+    router.push(qs ? `${basePath}?${qs}` : basePath);
   };
 
   const handleClearFilters = () => {
@@ -123,6 +133,12 @@ function ShopContent({ initialProducts }: { initialProducts: Product[] }) {
   };
 
   const hasActiveFilters = selectedCategory !== "all" || maxPrice < 1000 || inStockOnly;
+  const activeCategoryObj = categories.find((c) => c.slug === selectedCategory);
+  const displayTitle = categoryTitle || activeCategoryObj?.name || "Authentic Botanical Preparations";
+  const displayDesc =
+    categoryDescription ||
+    activeCategoryObj?.description ||
+    "Handcrafted from slow shade-dried herbs in Varanasi. Chemical-free botanical powders, cold-extracted superfruit pulps, and traditional face lepanams.";
 
   return (
     <div className="bg-[#FAF8F5] min-h-screen py-8 sm:py-14">
@@ -132,16 +148,24 @@ function ShopContent({ initialProducts }: { initialProducts: Product[] }) {
           <div className="text-[11px] text-muted-foreground flex items-center gap-1.5 font-light">
             <Link href="/" className="hover:text-forest-950 transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-forest-950 font-medium">Ayurvedic Apothecary & Shop</span>
+            {activeCategoryObj ? (
+              <>
+                <Link href="/shop" className="hover:text-forest-950 transition-colors">Shop</Link>
+                <span>/</span>
+                <span className="text-forest-950 font-medium">{activeCategoryObj.name}</span>
+              </>
+            ) : (
+              <span className="text-forest-950 font-medium">Ayurvedic Apothecary & Shop</span>
+            )}
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-950 tracking-tight">
-                Authentic Botanical Preparations
+                {displayTitle}
               </h1>
               <p className="text-xs sm:text-sm text-forest-900/70 mt-1.5 max-w-2xl leading-relaxed font-light">
-                Handcrafted from slow shade-dried herbs in Varanasi. Chemical-free botanical powders, cold-extracted superfruit pulps, and traditional face lepanams.
+                {displayDesc}
               </p>
             </div>
 
@@ -458,10 +482,20 @@ function ShopContent({ initialProducts }: { initialProducts: Product[] }) {
   );
 }
 
-export function ShopClient({ initialProducts }: { initialProducts: Product[] }) {
+export function ShopClient({
+  initialProducts,
+  initialCategory,
+  categoryTitle,
+  categoryDescription,
+}: ShopClientProps) {
   return (
     <React.Suspense fallback={<div className="min-h-screen bg-[#FAF8F5] py-20 text-center text-xs text-muted-foreground font-light">Loading rituals...</div>}>
-      <ShopContent initialProducts={initialProducts} />
+      <ShopContent
+        initialProducts={initialProducts}
+        initialCategory={initialCategory}
+        categoryTitle={categoryTitle}
+        categoryDescription={categoryDescription}
+      />
     </React.Suspense>
   );
 }

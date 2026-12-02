@@ -55,7 +55,7 @@ export async function generateMetadata({
   const baseUrl = getSiteUrl();
   const cleanTitle = (product.metaTitle || product.name).slice(0, 60);
   const cleanDesc = (product.metaDescription || product.shortDesc || product.description).slice(0, 160);
-  const ogImg = product.images[0]?.url || "/pictures/banners/hero_banner_shreevidhi.png";
+  const ogImg = product.images[0]?.url || "/pictures/banners/hero_banner_shreevidhi.webp";
   const absImg = ogImg.startsWith("http") ? ogImg : `${baseUrl}${ogImg}`;
 
   return {
@@ -98,13 +98,16 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     notFound();
   }
 
+  const categoryObj = dataStore
+    .getCategories()
+    .find((c) => c.id === product.categoryId);
   const productFaqs = buildProductFaqs(product);
   const breadcrumbs = [
     { name: "Home", url: "/" },
     { name: "Shop", url: "/shop" },
     {
       name: product.categoryName || "Ayurveda",
-      url: `/shop?category=${product.categoryId}`,
+      url: categoryObj?.slug ? `/shop/${categoryObj.slug}` : "/shop",
     },
     { name: product.name, url: `/product/${product.slug}` },
   ];

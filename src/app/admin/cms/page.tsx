@@ -9,7 +9,7 @@ export default function AdminCmsPage() {
 
   const [settings, setSettings] = useState({
     announcementText: "",
-    freeShippingThreshold: 499,
+    freeShippingThreshold: 0,
     supportPhone: "",
     supportEmail: "",
   });
@@ -21,7 +21,7 @@ export default function AdminCmsPage() {
         if (data.settings) {
           setSettings({
             announcementText: data.settings.announcementText || "",
-            freeShippingThreshold: data.settings.freeShippingThreshold ?? 499,
+            freeShippingThreshold: data.settings.freeShippingThreshold ?? 0,
             supportPhone: data.settings.supportPhone || "",
             supportEmail: data.settings.supportEmail || "",
           });

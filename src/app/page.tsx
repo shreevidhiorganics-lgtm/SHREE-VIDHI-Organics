@@ -1,7 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
 import { HeroBanner } from "@/components/home/HeroBanner";
-import { OrganizationLocalBusinessJsonLd } from "@/components/seo/JsonLd";
+import { OrganizationLocalBusinessJsonLd, FaqJsonLd } from "@/components/seo/JsonLd";
+import { faqs as storeFaqs } from "@/lib/data/initial-data";
 
 import { SeaBuckthornSpotlight } from "@/components/home/SeaBuckthornSpotlight";
 import { FeaturedSection } from "@/components/home/FeaturedSection";
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/pictures/banners/hero_banner_shreevidhi.png",
+        url: "/pictures/banners/hero_banner_shreevidhi.webp",
         width: 1200,
         height: 630,
         alt: "Shree Vidhi Organics Pure Ayurvedic Rituals",
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     title: "Shree Vidhi Organics | Pure Ayurvedic Rituals from Varanasi",
     description:
       "100% pure Ayurvedic haircare, skincare & organic herbal powders handcrafted in Varanasi.",
-    images: ["/pictures/banners/hero_banner_shreevidhi.png"],
+    images: ["/pictures/banners/hero_banner_shreevidhi.webp"],
   },
 };
 
@@ -56,6 +57,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col">
       <OrganizationLocalBusinessJsonLd />
+      <FaqJsonLd items={storeFaqs} />
       {/* 1. Catchy & Minimalist Hero Section with Fixed Background */}
       <HeroBanner />
 
@@ -71,7 +73,7 @@ export default function HomePage() {
         description="Pure, chemical-free everyday care loved by thousands across India. Handcrafted in Varanasi with 100% natural herbs."
         products={allProducts}
         viewAllHref="/shop"
-        viewAllText="Explore All 28 Products"
+        viewAllText={`Explore All ${allProducts.length} Products`}
         bgColor="white"
         limit={allProducts.length}
       />

@@ -30,7 +30,7 @@ const slides: HeroSlide[] = [
     secondaryCta: "Our Story",
     secondaryHref: "/our-story",
     featuredHerb: "Multani Mitti + Neem + Turmeric",
-    image: "/pictures/banners/hero_banner_shreevidhi.png",
+    image: "/pictures/banners/hero_banner_shreevidhi.webp",
   },
   {
     id: "haircare",
@@ -38,11 +38,11 @@ const slides: HeroSlide[] = [
     title: "Dense, Strong Hair\nFrom The Roots.",
     description: "Formulated with wild Himalayan Kapur Kachri rhizome, Sarva Kesh blend, and triple-milled Amla Reetha Shikakai. Stimulates micro-circulation and arrests excessive hair fall.",
     primaryCta: "Shop Hair Care",
-    primaryHref: "/shop?category=hair-care",
+    primaryHref: "/shop/hair-care",
     secondaryCta: "Explore Ingredients",
     secondaryHref: "/ingredients",
     featuredHerb: "Pure Kapur Kachri & Sarva Kesh Blend",
-    image: "/pictures/banners/hero_banner_shreevidhi.png",
+    image: "/pictures/banners/hero_banner_shreevidhi.webp",
   },
   {
     id: "ubtan",
@@ -50,11 +50,11 @@ const slides: HeroSlide[] = [
     title: "Clear Sun Tan & Acne\nIn Just 2 Weeks.",
     description: "Made with non-staining wild turmeric, cooling sandalwood, and mineral clays. Gently removes dead skin, unclogs pores, and restores a natural golden glow.",
     primaryCta: "Shop Face Care from ₹99",
-    primaryHref: "/shop?category=ubtan-face-packs",
+    primaryHref: "/shop/ubtan-face-packs",
     secondaryCta: "See Customer Reviews",
     secondaryHref: "#customer-reviews",
     featuredHerb: "Pure Jangali Haldi & Natural Ubtan",
-    image: "/pictures/banners/hero_banner_ubtan.png",
+    image: "/pictures/banners/hero_banner_ubtan.webp",
   },
 ];
 
@@ -75,7 +75,7 @@ export function HeroBanner() {
       {/* Fixed Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/pictures/banners/hero_banner_shreevidhi.png"
+          src="/pictures/banners/hero_banner_shreevidhi.webp"
           alt="Shree Vidhi Organics Pure Ayurveda"
           fill
           priority

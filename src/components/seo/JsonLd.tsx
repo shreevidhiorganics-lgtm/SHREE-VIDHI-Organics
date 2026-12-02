@@ -41,7 +41,7 @@ export function OrganizationLocalBusinessJsonLd() {
         "@id": `${baseUrl}/#localbusiness`,
         name: "Shree Vidhi Organics",
         url: baseUrl,
-        image: `${baseUrl}/pictures/banners/hero_banner_shreevidhi.png`,
+        image: `${baseUrl}/pictures/banners/hero_banner_shreevidhi.webp`,
         email: "shreevidhiorganics@gmail.com",
         priceRange: "₹99 - ₹1,999",
         address: {
@@ -100,7 +100,7 @@ export function ProductJsonLd({ product }: { product: Product }) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
-    image: images.length > 0 ? images : [`${baseUrl}/pictures/banners/hero_banner_shreevidhi.png`],
+    image: images.length > 0 ? images : [`${baseUrl}/pictures/banners/hero_banner_shreevidhi.webp`],
     description: product.shortDesc || product.description.slice(0, 300),
     sku: product.sku,
     brand: {
@@ -127,6 +127,12 @@ export function ProductJsonLd({ product }: { product: Product }) {
           "@type": "DefinedRegion",
           addressCountry: "IN",
         },
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "IN",
+        returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+        merchantReturnLink: `${baseUrl}/return-policy`,
       },
     },
   };

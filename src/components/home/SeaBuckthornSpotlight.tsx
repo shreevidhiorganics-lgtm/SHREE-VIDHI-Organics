@@ -70,7 +70,7 @@ export function SeaBuckthornSpotlight({ product }: SeaBuckthornSpotlightProps) {
               {/* Product Bottle Render */}
               <div className="relative w-56 h-64 sm:w-64 sm:h-80 transition-transform duration-500 hover:scale-105">
                 <Image
-                  src={product?.images[0]?.url || "/pictures/products/seabuckthorn-pulp.png"}
+                  src={product?.images[0]?.url || "/pictures/products/seabuckthorn-pulp.webp"}
                   alt="Shree Vidhi 100% Pure Himalayan Sea Buckthorn Pulp 500ml"
                   fill
                   priority

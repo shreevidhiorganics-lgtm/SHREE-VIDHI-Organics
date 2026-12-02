@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     siteName: "Shree Vidhi Organics",
     images: [
       {
-        url: "/pictures/banners/hero_banner_shreevidhi.png",
+        url: "/pictures/banners/hero_banner_shreevidhi.webp",
         width: 1200,
         height: 630,
         alt: "Shree Vidhi Organics Sacred Ayurvedic Preparations",

@@ -6,6 +6,8 @@ import { Clock, User, Calendar, ArrowLeft, ArrowRight, Sparkles, BookOpen } from
 import type { Metadata } from "next";
 import { blogs, products } from "@/lib/data/initial-data";
 import { ProductCard } from "@/components/products/ProductCard";
+import { BreadcrumbJsonLd, JsonLdScript } from "@/components/seo/JsonLd";
+import { getSiteUrl } from "@/lib/utils";
 
 interface BlogDetailPageProps {
   params: {
@@ -34,18 +36,67 @@ export default function BlogDetailPage({ params }: BlogDetailPageProps) {
   if (!blog) notFound();
 
   const relatedProducts = products.slice(0, 3);
+  const baseUrl = getSiteUrl();
+  const breadcrumbs = [
+    { name: "Home", url: "/" },
+    { name: "Ayurvedic Journal", url: "/blog" },
+    { name: blog.title, url: `/blog/${blog.slug}` },
+  ];
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: blog.title,
+    description: blog.excerpt || blog.title,
+    image: blog.coverImage.startsWith("http")
+      ? blog.coverImage
+      : `${baseUrl}${blog.coverImage}`,
+    datePublished: blog.createdAt,
+    author: {
+      "@type": "Person",
+      name: blog.author,
+      jobTitle: "Varanasi Ayurvedic Practitioner",
+      worksFor: {
+        "@type": "Organization",
+        name: "Shree Vidhi Organics",
+        url: baseUrl,
+      },
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Shree Vidhi Organics",
+      url: baseUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${baseUrl}/pictures/brand/shreevidhi_logo.avif`,
+      },
+    },
+    mainEntityOfPage: `${baseUrl}/blog/${blog.slug}`,
+  };
 
   return (
     <article className="bg-[#FAF8F5] min-h-screen py-12 sm:py-20">
+      <BreadcrumbJsonLd items={breadcrumbs} />
+      <JsonLdScript data={articleSchema} />
       <div className="container mx-auto px-4 sm:px-6 max-w-4xl space-y-12">
-        {/* Back Link */}
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-2 text-xs font-normal text-[#6C766F] hover:text-[#18231C] transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Ayurvedic Journal</span>
-        </Link>
+        {/* Breadcrumb & Back Link */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <nav aria-label="Breadcrumb" className="text-[11px] text-[#6C766F] flex items-center gap-1.5 font-light">
+            <Link href="/" className="hover:text-[#18231C] transition-colors">Home</Link>
+            <span>/</span>
+            <Link href="/blog" className="hover:text-[#18231C] transition-colors">Ayurvedic Journal</Link>
+            <span>/</span>
+            <span className="text-[#18231C] font-medium truncate max-w-[200px] sm:max-w-xs">{blog.title}</span>
+          </nav>
+
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-2 text-xs font-normal text-[#6C766F] hover:text-[#18231C] transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Ayurvedic Journal</span>
+          </Link>
+        </div>
 
         {/* Title & Metadata */}
         <div className="space-y-5">
@@ -108,6 +159,31 @@ export default function BlogDetailPage({ params }: BlogDetailPageProps) {
               ))}
             </div>
           )}
+
+          {/* Author Bio */}
+          <div className="pt-8 border-t border-[#F0ECE4] flex flex-col sm:flex-row items-start sm:items-center gap-5 bg-[#FAF8F5] p-6 rounded-2xl border border-[#EDE7DD]">
+            <div className="w-14 h-14 rounded-full bg-[#18231C] text-[#D8B980] flex items-center justify-center font-serif text-lg shrink-0 border border-[#C5A872]/40">
+              SV
+            </div>
+            <div className="space-y-1.5">
+              <span className="text-[10px] uppercase tracking-[0.2em] text-[#8C6D32] font-medium block">
+                About the Author
+              </span>
+              <h2 className="font-serif text-lg text-[#18231C] font-medium">
+                {blog.author}
+              </h2>
+              <p className="text-xs text-[#4A544E] leading-relaxed font-light">
+                Ayurvedic practitioner &amp; herbal formulation advisor collaborating with Shree Vidhi Organics in Varanasi to preserve classical Vedic skin, hair, and holistic wellness rituals using ethically sourced, single-origin botanicals.
+              </p>
+              <Link
+                href="/our-story"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#1C3F26] hover:text-[#8C6D32] transition-colors pt-1"
+              >
+                <span>Read Our Varanasi Heritage</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
         </div>
 
         {/* Related Formulations */}

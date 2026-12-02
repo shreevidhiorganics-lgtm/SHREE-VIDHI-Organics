@@ -103,8 +103,8 @@ export function Header() {
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Shop", href: "/shop", hasMega: true },
-    { name: "Hair Rituals", href: "/shop?category=hair-care", categorySlug: "hair-care" },
-    { name: "Skin & Face", href: "/shop?category=skin-care", categorySlug: "skin-care" },
+    { name: "Hair Rituals", href: "/shop/hair-care", categorySlug: "hair-care" },
+    { name: "Skin & Face", href: "/shop/skin-care", categorySlug: "skin-care" },
     { name: "Materia Medica", href: "/ingredients" },
     { name: "Our Heritage", href: "/our-story" },
     { name: "Journal", href: "/blog" },
@@ -161,7 +161,7 @@ export function Header() {
         <Link href="/" className="flex items-center group shrink-0 min-w-0">
           <div className="relative h-8 xs:h-9 sm:h-10 md:h-11 w-auto transition-transform duration-300 group-hover:scale-102 flex items-center">
             <Image
-              src="/pictures/brand/shreevidhi_logo.png"
+              src="/pictures/brand/shreevidhi_logo.webp"
               alt="Shree Vidhi Organics"
               height={44}
               width={210}
@@ -240,7 +240,7 @@ export function Header() {
                           </Link>
 
                           <Link
-                            href="/shop?category=hair-care"
+                            href="/shop/hair-care"
                             onClick={() => setShopMenuOpen(false)}
                             className="flex items-center justify-between p-2.5 rounded-xl hover:bg-[#F7F4EE] text-forest-950 transition-colors group/item"
                           >
@@ -256,7 +256,7 @@ export function Header() {
                           </Link>
 
                           <Link
-                            href="/shop?category=skin-care"
+                            href="/shop/skin-care"
                             onClick={() => setShopMenuOpen(false)}
                             className="flex items-center justify-between p-2.5 rounded-xl hover:bg-[#F7F4EE] text-forest-950 transition-colors group/item"
                           >
@@ -272,7 +272,7 @@ export function Header() {
                           </Link>
 
                           <Link
-                            href="/shop?category=ubtan-face-packs"
+                            href="/shop/ubtan-face-packs"
                             onClick={() => setShopMenuOpen(false)}
                             className="flex items-center justify-between p-2.5 rounded-xl hover:bg-[#F7F4EE] text-forest-950 transition-colors group/item"
                           >
@@ -288,7 +288,7 @@ export function Header() {
                           </Link>
 
                           <Link
-                            href="/shop?category=wellness"
+                            href="/shop/wellness"
                             onClick={() => setShopMenuOpen(false)}
                             className="flex items-center justify-between p-2.5 rounded-xl hover:bg-[#F7F4EE] text-forest-950 transition-colors group/item"
                           >

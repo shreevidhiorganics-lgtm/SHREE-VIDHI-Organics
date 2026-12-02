@@ -17,7 +17,7 @@ export const curatedBundles: ProductBundle[] = [
     mrpTotal: 799,
     bundlePrice: 599,
     savingsPercentage: 25,
-    image: "/pictures/products/kapur-kachri.png",
+    image: "/pictures/products/kapur-kachri.webp",
     isPopular: true,
   },
   {
@@ -35,7 +35,7 @@ export const curatedBundles: ProductBundle[] = [
     mrpTotal: 999,
     bundlePrice: 749,
     savingsPercentage: 25,
-    image: "/pictures/products/natural-ubtan.png",
+    image: "/pictures/products/natural-ubtan.webp",
     isPopular: true,
   },
   {
@@ -53,7 +53,7 @@ export const curatedBundles: ProductBundle[] = [
     mrpTotal: 699,
     bundlePrice: 529,
     savingsPercentage: 24,
-    image: "/pictures/products/beetroot-powder.png",
+    image: "/pictures/products/beetroot-powder.webp",
     isPopular: false,
   },
 ];

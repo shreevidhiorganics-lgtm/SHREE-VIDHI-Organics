@@ -1,8 +1,8 @@
 import { Category, Ingredient, Product, FAQ, Blog, Banner, SiteSettings, Coupon } from "@/types";
 
 export const siteSettings: SiteSettings = {
-  announcementText: "🌿 Government-Funded Social Enterprise in Varanasi • 100% Certified Ayurvedic Vidhi • Free Express Shipping above ₹499",
-  freeShippingThreshold: 499,
+  announcementText: "🌿 Government-Funded Social Enterprise in Varanasi • 100% Certified Ayurvedic Vidhi • Flat ₹49 Pan-India Express Shipping",
+  freeShippingThreshold: 0,
   supportPhone: "",
   supportEmail: "shreevidhiorganics@gmail.com",
   supportAddress: "N15/170 A Badi Gaibi Chauraha, Birdopur, Varanasi, Uttar Pradesh - 221010, India",
@@ -17,7 +17,7 @@ export const categories: Category[] = [
     name: "Hair Care",
     slug: "hair-care",
     description: "Time-tested Ayurvedic herbs to strengthen roots, control hair fall, and restore natural shine.",
-    image: "/pictures/products/kapur-kachri.png",
+    image: "/pictures/products/kapur-kachri.webp",
     "isFeatured": true,
     "productCount": 10,
   },
@@ -26,7 +26,7 @@ export const categories: Category[] = [
     "name": "Skin Care",
     "slug": "skin-care",
     "description": "Pure botanical powders, wild turmeric, and gentle clays for healthy, glowing skin without harsh chemicals.",
-    "image": "/pictures/products/chandan-powder.png",
+    "image": "/pictures/products/chandan-powder.webp",
     "isFeatured": true,
     "productCount": 9,
   },
@@ -35,7 +35,7 @@ export const categories: Category[] = [
     name: "Ubtan & Face Packs",
     slug: "ubtan-face-packs",
     description: "Traditional Ayurvedic facial packs crafted with hand-ground herbs, clays, and floral petals.",
-    image: "/pictures/products/natural-ubtan.png",
+    image: "/pictures/products/natural-ubtan.webp",
     isFeatured: true,
     productCount: 6,
   },
@@ -44,7 +44,7 @@ export const categories: Category[] = [
     name: "Herbal Powders",
     slug: "herbal-powders",
     description: "100% single-origin natural herbs ground under slow temperature to preserve active bio-nutrients.",
-    image: "/pictures/products/beetroot-powder.png",
+    image: "/pictures/products/beetroot-powder.webp",
     isFeatured: true,
     productCount: 8,
   },
@@ -53,7 +53,7 @@ export const categories: Category[] = [
     name: "Wellness & Superfoods",
     slug: "wellness",
     description: "Pure Himalayan Sea Buckthorn pulp and botanical wellness blends formulated to support immunity, vitality, and cellular rejuvenation.",
-    image: "/pictures/products/seabuckthorn-pulp.png",
+    image: "/pictures/products/seabuckthorn-pulp.webp",
     isFeatured: true,
     productCount: 3,
   },
@@ -62,7 +62,7 @@ export const categories: Category[] = [
     name: "Best Sellers",
     slug: "best-sellers",
     description: "Our most cherished Ayurvedic daily rituals, trusted by thousands across India.",
-    image: "/pictures/products/vedic-blend.png",
+    image: "/pictures/products/vedic-blend.webp",
     isFeatured: true,
     productCount: 12,
   },
@@ -188,35 +188,35 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-ub-1",
-        "url": "/pictures/products/natural-ubtan.png",
+        "url": "/pictures/products/natural-ubtan.webp",
         "alt": "Shree Vidhi Natural Ubtan Powder 100g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-ub-2",
-        "url": "/pictures/products/natural-ubtan-back.png",
+        "url": "/pictures/products/natural-ubtan-back.webp",
         "alt": "Shree Vidhi Natural Ubtan Powder Back Ingredient & Ritual Label",
         "isPrimary": false,
         "displayOrder": 2
       },
       {
         "id": "img-ub-3",
-        "url": "/pictures/products/natural-ubtan-benefits-infographic.jpg",
+        "url": "/pictures/products/natural-ubtan-benefits-infographic.webp",
         "alt": "Natural Ubtan Key Benefits Infographic",
         "isPrimary": false,
         "displayOrder": 3
       },
       {
         "id": "img-ub-4",
-        "url": "/pictures/products/natural-ubtan-howtouse-infographic.jpg",
+        "url": "/pictures/products/natural-ubtan-howtouse-infographic.webp",
         "alt": "How to Use Shree Vidhi Natural Ubtan Infographic",
         "isPrimary": false,
         "displayOrder": 4
       },
       {
         "id": "img-ub-5",
-        "url": "/pictures/products/natural-ubtan-why-infographic.png",
+        "url": "/pictures/products/natural-ubtan-why-infographic.webp",
         "alt": "Why Choose Shree Vidhi Natural Ubtan",
         "isPrimary": false,
         "displayOrder": 5
@@ -271,28 +271,28 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-bt-1",
-        "url": "/pictures/products/beetroot-powder.png",
+        "url": "/pictures/products/beetroot-powder.webp",
         "alt": "Shree Vidhi Pure Beetroot Powder 100g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-bt-2",
-        "url": "/pictures/products/beetroot-powder-back.png",
+        "url": "/pictures/products/beetroot-powder-back.webp",
         "alt": "Shree Vidhi Pure Beetroot Powder Back Ingredient & Usage Label",
         "isPrimary": false,
         "displayOrder": 2
       },
       {
         "id": "img-bt-3",
-        "url": "/pictures/products/beetroot-powder-why.jpg",
+        "url": "/pictures/products/beetroot-powder-why.webp",
         "alt": "Why Choose Shree Vidhi Pure Beetroot Powder",
         "isPrimary": false,
         "displayOrder": 3
       },
       {
         "id": "img-bt-4",
-        "url": "/pictures/products/beetroot-powder-benefits.jpg",
+        "url": "/pictures/products/beetroot-powder-benefits.webp",
         "alt": "Pure Beetroot Powder Antioxidant & Skin Benefits",
         "isPrimary": false,
         "displayOrder": 4
@@ -347,28 +347,28 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-jh-1",
-        "url": "/pictures/products/jangali-haldi.png",
+        "url": "/pictures/products/jangali-haldi.webp",
         "alt": "Shree Vidhi Jangali Haldi Powder 50g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-jh-2",
-        "url": "/pictures/products/jangali-haldi-back.png",
+        "url": "/pictures/products/jangali-haldi-back.webp",
         "alt": "Shree Vidhi Jangali Haldi Powder Back Ingredient & Ritual Label",
         "isPrimary": false,
         "displayOrder": 2
       },
       {
         "id": "img-jh-3",
-        "url": "/pictures/products/jangali-haldi-why.jpg",
+        "url": "/pictures/products/jangali-haldi-why.webp",
         "alt": "Why Choose Shree Vidhi Jangali Haldi",
         "isPrimary": false,
         "displayOrder": 3
       },
       {
         "id": "img-jh-4",
-        "url": "/pictures/products/jangali-haldi-benefits.jpg",
+        "url": "/pictures/products/jangali-haldi-benefits.webp",
         "alt": "Jangali Haldi Non-Staining Wild Kasturi Turmeric Benefits",
         "isPrimary": false,
         "displayOrder": 4
@@ -424,28 +424,28 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-kk-1",
-        "url": "/pictures/products/kapur-kachri.png",
+        "url": "/pictures/products/kapur-kachri.webp",
         "alt": "Shree Vidhi Kapur Kachri Powder 50g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-kk-2",
-        "url": "/pictures/products/kapur-kachri-back.png",
+        "url": "/pictures/products/kapur-kachri-back.webp",
         "alt": "Shree Vidhi Kapur Kachri Powder Back Ingredient & Ritual Label",
         "isPrimary": false,
         "displayOrder": 2
       },
       {
         "id": "img-kk-3",
-        "url": "/pictures/products/kapur-kachri-why.jpg",
+        "url": "/pictures/products/kapur-kachri-why.webp",
         "alt": "Why Choose Shree Vidhi Kapur Kachri Powder",
         "isPrimary": false,
         "displayOrder": 3
       },
       {
         "id": "img-kk-4",
-        "url": "/pictures/products/kapur-kachri-benefits.jpg",
+        "url": "/pictures/products/kapur-kachri-benefits.webp",
         "alt": "Kapur Kachri Hair Growth & Root Density Benefits",
         "isPrimary": false,
         "displayOrder": 4
@@ -501,28 +501,28 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-mnt-1",
-        "url": "/pictures/products/multani-neem-turmeric.png",
+        "url": "/pictures/products/multani-neem-turmeric.webp",
         "alt": "Shree Vidhi Multani Mitti Neem Turmeric Blend 100g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-mnt-2",
-        "url": "/pictures/products/multani-neem-turmeric-back.png",
+        "url": "/pictures/products/multani-neem-turmeric-back.webp",
         "alt": "Shree Vidhi Multani Mitti Neem Turmeric Blend Back Ingredient & Ritual Label",
         "isPrimary": false,
         "displayOrder": 2
       },
       {
         "id": "img-mnt-3",
-        "url": "/pictures/products/multani-neem-turmeric-why.png",
+        "url": "/pictures/products/multani-neem-turmeric-why.webp",
         "alt": "Why Choose Shree Vidhi Multani Mitti Neem Turmeric Blend",
         "isPrimary": false,
         "displayOrder": 3
       },
       {
         "id": "img-mnt-4",
-        "url": "/pictures/products/multani-neem-turmeric-benefits.jpg",
+        "url": "/pictures/products/multani-neem-turmeric-benefits.webp",
         "alt": "Multani Mitti Neem Turmeric Synergistic Clarifying Benefits",
         "isPrimary": false,
         "displayOrder": 4
@@ -577,14 +577,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-vb-1",
-        "url": "/pictures/products/vedic-blend.png",
+        "url": "/pictures/products/vedic-blend.webp",
         "alt": "Shree Vidhi Vedic Blend 15 Shaktishali Samagri Steel Jar",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-vedic-blend-back",
-        "url": "/pictures/products/vedic-blend-back.png",
+        "url": "/pictures/products/vedic-blend-back.webp",
         "alt": "Shree Vidhi Vedic Blend 15 Shaktishali Samagri Back Ingredient & Usage Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -639,14 +639,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-avg-1",
-        "url": "/pictures/products/aloe-vera-gel.png",
+        "url": "/pictures/products/aloe-vera-gel.webp",
         "alt": "Shree Vidhi Pure Aloe Vera Gel 200ml Pump Bottle",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-aloe-vera-gel-back",
-        "url": "/pictures/products/aloe-vera-gel-back.png",
+        "url": "/pictures/products/aloe-vera-gel-back.webp",
         "alt": "Shree Vidhi Pure Aloe Vera Gel Back Formulation & Ritual Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -701,14 +701,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-skb-1",
-        "url": "/pictures/products/sarva-kesh-blend.png",
+        "url": "/pictures/products/sarva-kesh-blend.webp",
         "alt": "Shree Vidhi Sarva Kesh Blend 100g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-sarva-kesh-blend-back",
-        "url": "/pictures/products/sarva-kesh-blend-back.png",
+        "url": "/pictures/products/sarva-kesh-blend-back.webp",
         "alt": "Shree Vidhi Sarva Kesh Blend Back Ingredient & Scalp Ritual Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -763,14 +763,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-ars-1",
-        "url": "/pictures/products/amla-reetha-shikakai-blend.png",
+        "url": "/pictures/products/amla-reetha-shikakai-blend.webp",
         "alt": "Shree Vidhi Amla Reetha Shikakai Blend 100g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-amla-reetha-shikakai-back",
-        "url": "/pictures/products/amla-reetha-shikakai-blend-back.png",
+        "url": "/pictures/products/amla-reetha-shikakai-blend-back.webp",
         "alt": "Shree Vidhi Amla Reetha Shikakai Blend Back Formulation & Wash Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -825,14 +825,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-nsb-1",
-        "url": "/pictures/products/natural-scrub-blend.png",
+        "url": "/pictures/products/natural-scrub-blend.webp",
         "alt": "Shree Vidhi Natural Scrub Blend 100g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-natural-scrub-blend-back",
-        "url": "/pictures/products/natural-scrub-blend-back.png",
+        "url": "/pictures/products/natural-scrub-blend-back.webp",
         "alt": "Shree Vidhi Natural Scrub Blend Back Formulation & Exfoliation Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -887,14 +887,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-sh-1",
-        "url": "/pictures/products/shagun-haldi.png",
+        "url": "/pictures/products/shagun-haldi.webp",
         "alt": "Shree Vidhi Shagun Haldi 100g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-shagun-haldi-back",
-        "url": "/pictures/products/shagun-haldi-back.png",
+        "url": "/pictures/products/shagun-haldi-back.webp",
         "alt": "Shree Vidhi Shagun Haldi Back Formulation & Bridal Ritual Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -949,14 +949,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-mm-1",
-        "url": "/pictures/products/multani-mitti.png",
+        "url": "/pictures/products/multani-mitti.webp",
         "alt": "Shree Vidhi Pure Multani Mitti Powder 100g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-multani-mitti-back",
-        "url": "/pictures/products/multani-mitti-back.png",
+        "url": "/pictures/products/multani-mitti-back.webp",
         "alt": "Shree Vidhi Pure Multani Mitti Back Mineral Composition & Mask Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -1011,14 +1011,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-cp-1",
-        "url": "/pictures/products/chandan-powder.png",
+        "url": "/pictures/products/chandan-powder.webp",
         "alt": "Shree Vidhi Pure Chandan Powder 50g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-chandan-powder-back",
-        "url": "/pictures/products/chandan-powder-back.png",
+        "url": "/pictures/products/chandan-powder-back.webp",
         "alt": "Shree Vidhi Pure Chandan Powder Back Formulation & Ritual Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -1073,14 +1073,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-np-1",
-        "url": "/pictures/products/neem-powder.png",
+        "url": "/pictures/products/neem-powder.webp",
         "alt": "Shree Vidhi Pure Neem Powder 50g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-neem-powder-back",
-        "url": "/pictures/products/neem-powder-back.png",
+        "url": "/pictures/products/neem-powder-back.webp",
         "alt": "Shree Vidhi Pure Neem Leaf Powder Back Bio-Action & Usage Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -1135,14 +1135,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-tp-1",
-        "url": "/pictures/products/tulsi-powder.png",
+        "url": "/pictures/products/tulsi-powder.webp",
         "alt": "Shree Vidhi Pure Tulsi Powder 50g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-tulsi-powder-back",
-        "url": "/pictures/products/tulsi-powder-back.png",
+        "url": "/pictures/products/tulsi-powder-back.webp",
         "alt": "Shree Vidhi Pure Tulsi Leaf Powder Back Bio-Action & Ritual Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -1197,14 +1197,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-avp-1",
-        "url": "/pictures/products/aloe-vera-powder.png",
+        "url": "/pictures/products/aloe-vera-powder.webp",
         "alt": "Shree Vidhi Pure Aloe Vera Powder 50g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-aloe-vera-powder-back",
-        "url": "/pictures/products/aloe-vera-powder-back.png",
+        "url": "/pictures/products/aloe-vera-powder-back.webp",
         "alt": "Shree Vidhi Pure Aloe Vera Powder Back Bio-Action & Usage Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -1259,14 +1259,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-mor-1",
-        "url": "/pictures/products/moringa-powder.png",
+        "url": "/pictures/products/moringa-powder.webp",
         "alt": "Shree Vidhi Pure Moringa Powder 100g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-moringa-powder-back",
-        "url": "/pictures/products/moringa-powder-back.png",
+        "url": "/pictures/products/moringa-powder-back.webp",
         "alt": "Shree Vidhi Pure Moringa Leaf Powder Back Bio-Nutrient & Usage Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -1321,14 +1321,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-aml-1",
-        "url": "/pictures/products/amla-powder.png",
+        "url": "/pictures/products/amla-powder.webp",
         "alt": "Shree Vidhi Pure Amla Powder 100g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-amla-powder-back",
-        "url": "/pictures/products/amla-powder-back.png",
+        "url": "/pictures/products/amla-powder-back.webp",
         "alt": "Shree Vidhi Pure Amla Powder Back Bio-Action & Hair Ritual Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -1383,14 +1383,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-rth-1",
-        "url": "/pictures/products/reetha-powder.png",
+        "url": "/pictures/products/reetha-powder.webp",
         "alt": "Shree Vidhi Pure Reetha Powder 100g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-reetha-powder-back",
-        "url": "/pictures/products/reetha-powder-back.png",
+        "url": "/pictures/products/reetha-powder-back.webp",
         "alt": "Shree Vidhi Pure Reetha Powder Back Botanical Saponin & Cleanser Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -1445,14 +1445,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-hib-1",
-        "url": "/pictures/products/hibiscus-powder.png",
+        "url": "/pictures/products/hibiscus-powder.webp",
         "alt": "Shree Vidhi Pure Hibiscus Powder 100g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-hibiscus-powder-back",
-        "url": "/pictures/products/hibiscus-powder-back.png",
+        "url": "/pictures/products/hibiscus-powder-back.webp",
         "alt": "Shree Vidhi Pure Hibiscus Petal Powder Back Botanical Action & Mask Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -1507,14 +1507,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-hen-1",
-        "url": "/pictures/products/henna-powder.png",
+        "url": "/pictures/products/henna-powder.webp",
         "alt": "Shree Vidhi Pure Henna Powder 100g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-henna-powder-back",
-        "url": "/pictures/products/henna-powder-back.png",
+        "url": "/pictures/products/henna-powder-back.webp",
         "alt": "Shree Vidhi 100% Pure Sojat Henna Powder Back Dyeing & Conditioning Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -1569,14 +1569,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-rp-1",
-        "url": "/pictures/products/rose-powder.png",
+        "url": "/pictures/products/rose-powder.webp",
         "alt": "Shree Vidhi Pure Rose Powder 50g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-rose-powder-back",
-        "url": "/pictures/products/rose-powder-back.png",
+        "url": "/pictures/products/rose-powder-back.webp",
         "alt": "Shree Vidhi Pure Desi Rose Petal Powder Back Floral Action & Ritual Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -1631,14 +1631,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-op-1",
-        "url": "/pictures/products/orange-peel-powder.png",
+        "url": "/pictures/products/orange-peel-powder.webp",
         "alt": "Shree Vidhi Pure Orange Peel Powder 50g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-orange-peel-powder-back",
-        "url": "/pictures/products/orange-peel-powder-back.png",
+        "url": "/pictures/products/orange-peel-powder-back.webp",
         "alt": "Shree Vidhi Pure Orange Peel Powder Back Vitamin C & De-Tan Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -1693,21 +1693,21 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-mp-1",
-        "url": "/pictures/products/methi-powder.png",
+        "url": "/pictures/products/methi-powder.webp",
         "alt": "Shree Vidhi Pure Methi Powder 50g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-methi-powder-back",
-        "url": "/pictures/products/methi-powder-back.png",
+        "url": "/pictures/products/methi-powder-back.webp",
         "alt": "Shree Vidhi Pure Methi Powder Back Nicotinic Acid & Scalp Ritual Label",
         "isPrimary": false,
         "displayOrder": 2
       },
       {
         "id": "img-mp-2",
-        "url": "/pictures/products/methi-powder-why-infographic.png",
+        "url": "/pictures/products/methi-powder-why-infographic.webp",
         "alt": "Why Choose Shree Vidhi Methi Powder",
         "isPrimary": false,
         "displayOrder": 2
@@ -1762,14 +1762,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-kc-1",
-        "url": "/pictures/products/kaolin-clay.png",
+        "url": "/pictures/products/kaolin-clay.webp",
         "alt": "Shree Vidhi Kaolin Clay Powder 100g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-kaolin-clay-back",
-        "url": "/pictures/products/kaolin-clay-back.png",
+        "url": "/pictures/products/kaolin-clay-back.webp",
         "alt": "Shree Vidhi Pure Kaolin White Clay Back Mineral Silicate & Gentle Detox Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -1824,14 +1824,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-fgc-1",
-        "url": "/pictures/products/french-green-clay.png",
+        "url": "/pictures/products/french-green-clay.webp",
         "alt": "Shree Vidhi French Green Clay Powder 100g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-french-green-clay-back",
-        "url": "/pictures/products/french-green-clay-back.png",
+        "url": "/pictures/products/french-green-clay-back.webp",
         "alt": "Shree Vidhi Pure French Green Clay Back Marine Mineral & Detox Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -1886,14 +1886,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-ml-1",
-        "url": "/pictures/products/mulethi-powder.png",
+        "url": "/pictures/products/mulethi-powder.webp",
         "alt": "Shree Vidhi Pure Mulethi Powder 50g front pouch",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-mulethi-powder-back",
-        "url": "/pictures/products/mulethi-powder-back.png",
+        "url": "/pictures/products/mulethi-powder-back.webp",
         "alt": "Shree Vidhi Pure Mulethi Powder Back Glabridin & Hyperpigmentation Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -1949,28 +1949,28 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-sbt-1",
-        "url": "/pictures/products/seabuckthorn-pulp.png",
+        "url": "/pictures/products/seabuckthorn-pulp.webp",
         "alt": "Shree Vidhi Sea Buckthorn Pulp 500ml Can",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-seabuckthorn-pulp-back",
-        "url": "/pictures/products/seabuckthorn-pulp-back.png",
+        "url": "/pictures/products/seabuckthorn-pulp-back.webp",
         "alt": "Shree Vidhi 100% Pure Himalayan Sea Buckthorn Pulp Back Omega-7 & Vitality Label",
         "isPrimary": false,
         "displayOrder": 2
       },
       {
         "id": "img-sbt-2",
-        "url": "/pictures/products/seabuckthorn-pulp-set.png",
+        "url": "/pictures/products/seabuckthorn-pulp-set.webp",
         "alt": "Shree Vidhi Sea Buckthorn Pulp & Bottle Set",
         "isPrimary": false,
         "displayOrder": 2
       },
       {
         "id": "img-sbt-3",
-        "url": "/pictures/products/seabuckthorn-juice-showcase.png",
+        "url": "/pictures/products/seabuckthorn-juice-showcase.webp",
         "alt": "Sea Buckthorn 100% Natural Juice Showcase",
         "isPrimary": false,
         "displayOrder": 3
@@ -2026,7 +2026,7 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-shk-1",
-        "url": "/pictures/products/shikakai-powder.png",
+        "url": "/pictures/products/shikakai-powder.webp",
         "alt": "Shree Vidhi Pure Shikakai Powder 100g Pouch",
         "isPrimary": true,
         "displayOrder": 1
@@ -2082,14 +2082,14 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-avnt-1",
-        "url": "/pictures/products/aloe-vera-gel-neem-tulsi.png",
+        "url": "/pictures/products/aloe-vera-gel-neem-tulsi.webp",
         "alt": "Shree Vidhi Aloe Vera Gel Neem & Tulsi 200ml Front",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-avnt-2",
-        "url": "/pictures/products/aloe-vera-gel-neem-tulsi-back.png",
+        "url": "/pictures/products/aloe-vera-gel-neem-tulsi-back.webp",
         "alt": "Shree Vidhi Aloe Vera Gel Neem & Tulsi 200ml Back Label",
         "isPrimary": false,
         "displayOrder": 2
@@ -2145,7 +2145,7 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-ash-1",
-        "url": "/pictures/products/ashwagandha-capsules.png",
+        "url": "/pictures/products/ashwagandha-capsules.webp",
         "alt": "Shree Vidhi Ashwagandha 60 Capsules Bottle",
         "isPrimary": true,
         "displayOrder": 1
@@ -2183,7 +2183,7 @@ export const banners: Banner[] = [
     title: "Pure Rituals. Naturally Beautiful.",
     subtitle: "Hand-blended 15-Herb Vedic Packs and Potent Single Botanical Powders",
     tagline: "ETHICALLY HARVESTED • CHEMICAL FREE",
-    link: "/shop?category=ubtan-face-packs",
+    link: "/shop/ubtan-face-packs",
     imageUrl: "https://images.unsplash.com/photo-1608248597359-4678888b5ba8?auto=format&fit=crop&w=1800&q=85",
     buttonText: "Explore Collections",
     position: "HERO",

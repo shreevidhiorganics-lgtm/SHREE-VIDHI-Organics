@@ -139,7 +139,19 @@ export function ProductDetailClient({
           <span>/</span>
           <Link href="/shop" className="hover:text-forest-950 transition-colors">Apothecary</Link>
           <span>/</span>
-          <Link href={`/shop?category=${product.categoryId}`} className="hover:text-forest-950 transition-colors">
+          <Link
+            href={`/shop/${
+              {
+                "cat-hair": "hair-care",
+                "cat-skin": "skin-care",
+                "cat-facepacks": "ubtan-face-packs",
+                "cat-powders": "herbal-powders",
+                "cat-wellness": "wellness",
+                "cat-bestsellers": "best-sellers",
+              }[product.categoryId] || ""
+            }`.replace(/\/shop\/$/, "/shop")}
+            className="hover:text-forest-950 transition-colors"
+          >
             {product.categoryName || "Ayurveda"}
           </Link>
           <span>/</span>

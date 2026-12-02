@@ -18,6 +18,22 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/shop',
+        has: [
+          {
+            type: 'query',
+            key: 'category',
+            value: '(?<cat>[a-z0-9-]+)',
+          },
+        ],
+        destination: '/shop/:cat',
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {
