@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth/auth";
 import { dataStore } from "@/lib/db/data-store";
 import { ensureDatabaseHydrated } from "@/lib/db/server-sync";
-import { isShiprocketConfigured } from "@/lib/shipping/shiprocket";
+import { fetchShiprocketPendingOrders } from "@/lib/shipping/shiprocket";
 import { fetchFlipkartPendingOrders } from "@/lib/marketplaces/flipkart";
 import { fetchAmazonPendingOrders } from "@/lib/marketplaces/amazon";
 import { FULFILLMENT_PORTALS, getOrderChannel, isOrderPendingSchedule } from "@/lib/marketplaces/channels";
@@ -14,34 +14,39 @@ async function buildMarketplaceSnapshot() {
   await ensureDatabaseHydrated({ force: true });
 
   const allOrders = dataStore.getOrders();
-  const websitePending: MarketplaceOrderSummary[] = allOrders
-    .filter((o) => isOrderPendingSchedule(o))
-    .map((o) => {
-      const ch = getOrderChannel(o);
-      const portal = FULFILLMENT_PORTALS[ch];
-      return {
-        externalOrderId: o.orderNumber,
-        channel: ch,
-        orderDate: o.createdAt,
-        status: o.status,
-        customerName: o.shippingAddress.fullName,
-        city: o.shippingAddress.city,
-        state: o.shippingAddress.state,
-        total: o.total,
-        itemsSummary: o.items.map((i) => `${i.productName} × ${i.quantity}`).join(", "),
-        fulfillmentMode: portal.fulfillmentNote,
-        appUrl: portal.appUrl,
-        appLabel: portal.appLabel,
-      };
+  const dbPendingMap = new Map<string, MarketplaceOrderSummary>();
+  for (const o of allOrders.filter((ord) => isOrderPendingSchedule(ord))) {
+    const ch = getOrderChannel(o);
+    const portal = FULFILLMENT_PORTALS[ch];
+    dbPendingMap.set(o.orderNumber.toUpperCase(), {
+      externalOrderId: o.orderNumber,
+      channel: ch,
+      orderDate: o.createdAt,
+      status: o.status,
+      customerName: o.shippingAddress.fullName,
+      city: o.shippingAddress.city,
+      state: o.shippingAddress.state,
+      total: o.total,
+      itemsSummary: o.items.map((i) => `${i.productName} × ${i.quantity}`).join(", "),
+      fulfillmentMode: portal.fulfillmentNote,
+      appUrl: portal.appUrl,
+      appLabel: portal.appLabel,
     });
+  }
 
-  const [flipkartRes, amazonRes] = await Promise.all([
+  const [shiprocketRes, flipkartRes, amazonRes] = await Promise.all([
+    fetchShiprocketPendingOrders(),
     fetchFlipkartPendingOrders(),
     fetchAmazonPendingOrders(),
   ]);
 
+  // Merge live Shiprocket pending orders (preferring Shiprocket's live status like READY TO SHIP)
+  for (const srOrd of shiprocketRes.orders) {
+    dbPendingMap.set(srOrd.externalOrderId.toUpperCase(), srOrd);
+  }
+
   const combinedPending = [
-    ...websitePending,
+    ...Array.from(dbPendingMap.values()),
     ...flipkartRes.orders,
     ...amazonRes.orders,
   ].sort((a, b) => new Date(b.orderDate).getTime() - new Date(a.orderDate).getTime());
@@ -49,11 +54,9 @@ async function buildMarketplaceSnapshot() {
   return {
     channels: {
       website: {
-        configured: isShiprocketConfigured(),
-        status: isShiprocketConfigured() ? "CONNECTED" : "MANUAL",
-        message: isShiprocketConfigured()
-          ? "Shiprocket API connected for website dispatch."
-          : "Shiprocket credentials not configured; use Shiprocket portal link.",
+        configured: shiprocketRes.configured,
+        status: shiprocketRes.status,
+        message: shiprocketRes.message,
         portalUrl: FULFILLMENT_PORTALS.WEBSITE.appUrl,
         portalLabel: FULFILLMENT_PORTALS.WEBSITE.appLabel,
       },

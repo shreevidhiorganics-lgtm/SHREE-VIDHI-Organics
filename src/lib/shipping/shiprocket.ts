@@ -1,4 +1,4 @@
-import { Order, OrderStatus, TrackingResult, TrackingScan } from "@/types";
+import { MarketplaceOrderSummary, Order, OrderStatus, TrackingResult, TrackingScan } from "@/types";
 
 const SHIPROCKET_BASE_URL = "https://apiv2.shiprocket.in/v1/external";
 
@@ -470,5 +470,112 @@ function generateFallbackScans(order: Order): TrackingScan[] {
   }
 
   return scans;
+}
+
+const COMPLETED_OR_TRANSIT_SR_STATUSES = new Set([
+  "SHIPPED",
+  "IN TRANSIT",
+  "OUT FOR DELIVERY",
+  "DELIVERED",
+  "CANCELED",
+  "CANCELLED",
+  "RTO INITIATED",
+  "RTO DELIVERED",
+  "LOST",
+  "DAMAGED",
+]);
+
+/**
+ * Fetches unshipped / pending-pickup orders directly from Shiprocket
+ */
+export async function fetchShiprocketPendingOrders(): Promise<{
+  configured: boolean;
+  status: "CONNECTED" | "NOT_CONFIGURED" | "ERROR";
+  message: string;
+  orders: MarketplaceOrderSummary[];
+}> {
+  if (!isShiprocketConfigured()) {
+    return {
+      configured: false,
+      status: "NOT_CONFIGURED",
+      message: "Shiprocket credentials not configured; use Shiprocket portal link.",
+      orders: [],
+    };
+  }
+
+  const token = await getShiprocketAuthToken();
+  if (!token) {
+    return {
+      configured: true,
+      status: "ERROR",
+      message: "Shiprocket authentication failed. Check SHIPROCKET_EMAIL / SHIPROCKET_PASSWORD.",
+      orders: [],
+    };
+  }
+
+  try {
+    const res = await fetch(`${SHIPROCKET_BASE_URL}/orders?per_page=50`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      cache: "no-store",
+    });
+
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      return {
+        configured: true,
+        status: "ERROR",
+        message: json?.message || `Shiprocket API error (${res.status}).`,
+        orders: [],
+      };
+    }
+
+    const rawList = Array.isArray(json?.data) ? json.data : [];
+    const pending = rawList.filter((o: any) => {
+      const st = String(o.status || "").trim().toUpperCase();
+      return st && !COMPLETED_OR_TRANSIT_SR_STATUSES.has(st);
+    });
+
+    const orders: MarketplaceOrderSummary[] = pending.map((o: any) => {
+      const productsList = Array.isArray(o.products) ? o.products : [];
+      const itemsSummary =
+        productsList.length > 0
+          ? productsList.map((p: any) => `${p.name || p.channel_sku || "Item"} × ${p.quantity || 1}`).join(", ")
+          : `${o.products_count || 1} item(s)`;
+      const awb = o.shipments?.[0]?.awb || "";
+
+      return {
+        externalOrderId: String(o.channel_order_id || o.id),
+        channel: "WEBSITE",
+        orderDate: String(o.channel_created_at || o.created_at || new Date().toISOString()),
+        status: String(o.status || "NEW"),
+        customerName: String(o.customer_name || "Customer").trim(),
+        city: o.customer_city || undefined,
+        state: o.customer_state || undefined,
+        total: Number(o.total || 0),
+        itemsSummary,
+        fulfillmentMode: awb ? `Shiprocket (AWB: ${awb})` : "Schedule pickup via Shiprocket",
+        appUrl: "https://app.shiprocket.in/seller/orders/new",
+        appLabel: "Open Shiprocket",
+      };
+    });
+
+    return {
+      configured: true,
+      status: "CONNECTED",
+      message: `Shiprocket connected (${orders.length} unshipped order${orders.length === 1 ? "" : "s"} pending pickup).`,
+      orders,
+    };
+  } catch (err: any) {
+    return {
+      configured: true,
+      status: "ERROR",
+      message: err?.message || "Network error fetching Shiprocket orders.",
+      orders: [],
+    };
+  }
 }
 

@@ -44,8 +44,5 @@ export function getOrderChannel(order: Pick<Order, "channel" | "orderNumber" | "
 
 export function isOrderPendingSchedule(order: Order): boolean {
   const pendingStatuses = new Set(["PLACED", "CONFIRMED", "PROCESSING", "PACKED"]);
-  if (!pendingStatuses.has(order.status)) return false;
-  const channel = getOrderChannel(order);
-  if (channel === "WEBSITE" && order.trackingNumber) return false;
-  return true;
+  return pendingStatuses.has(order.status);
 }
