@@ -17,6 +17,7 @@ import {
 import { formatPrice, formatDate } from "@/lib/utils";
 import { Order, OrderStatus, Product } from "@/types";
 import { useUIStore } from "@/store/ui-store";
+import { PendingDispatchNotice } from "@/components/admin/PendingDispatchNotice";
 
 export default function AdminDashboardPage() {
   const { addToast } = useUIStore();
@@ -80,6 +81,9 @@ export default function AdminDashboardPage() {
           Real-time metrics, order fulfillments, and revenue statistics for Shree Vidhi Organics.
         </p>
       </div>
+
+      {/* Pending Dispatch Notice & Channel Fulfillment Links */}
+      <PendingDispatchNotice />
 
       {/* 4 Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

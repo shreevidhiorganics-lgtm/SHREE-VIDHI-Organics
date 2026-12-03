@@ -6,6 +6,7 @@ import { Search, ShoppingBag, Truck, CheckCircle2, AlertCircle, Send, Loader2 } 
 import { formatPrice, formatDate } from "@/lib/utils";
 import { Order, OrderStatus } from "@/types";
 import { useUIStore } from "@/store/ui-store";
+import { PendingDispatchNotice } from "@/components/admin/PendingDispatchNotice";
 
 const STATUS_OPTIONS: OrderStatus[] = [
   "PLACED",
@@ -103,6 +104,8 @@ export default function AdminOrdersPage() {
           Process customer orders, update delivery timelines, and monitor payments.
         </p>
       </div>
+
+      <PendingDispatchNotice />
 
       {/* Filter / Search Bar */}
       <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">

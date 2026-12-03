@@ -156,9 +156,28 @@ export interface OrderItem {
   total: number;
 }
 
+export type OrderChannel = "WEBSITE" | "AMAZON" | "FLIPKART";
+
+export interface MarketplaceOrderSummary {
+  externalOrderId: string;
+  channel: OrderChannel;
+  orderDate: string;
+  status: string;
+  customerName: string;
+  city?: string;
+  state?: string;
+  total: number;
+  itemsSummary: string;
+  fulfillmentMode: string;
+  appUrl: string;
+  appLabel: string;
+}
+
 export interface Order {
   id: string;
   orderNumber: string;
+  channel?: OrderChannel;
+  externalOrderId?: string;
   userId?: string;
   guestEmail?: string;
   guestPhone?: string;

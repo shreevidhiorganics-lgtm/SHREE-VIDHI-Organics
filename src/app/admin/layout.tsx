@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   Loader2,
   TrendingUp,
+  Store,
 } from "lucide-react";
 
 export default function AdminLayout({
@@ -90,6 +91,8 @@ export default function AdminLayout({
     { name: "Analytics & BI", href: "/admin/analytics", icon: TrendingUp },
     { name: "Products", href: "/admin/products", icon: Package },
     { name: "Orders", href: "/admin/orders", icon: ShoppingBag },
+    { name: "Amazon Portal", href: "/admin/amazon", icon: Store },
+    { name: "Flipkart Portal", href: "/admin/flipkart", icon: Store },
     { name: "Inventory", href: "/admin/inventory", icon: Layers },
     { name: "Coupons", href: "/admin/coupons", icon: Tag },
     { name: "Customers", href: "/admin/customers", icon: Users },
