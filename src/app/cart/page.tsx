@@ -240,7 +240,7 @@ export default function CartPage() {
                   <div className="flex items-center gap-4">
                     <div className="relative w-16 h-16 rounded-2xl bg-white p-1.5 border border-[#EDE7DD] shrink-0 overflow-hidden flex items-center justify-center">
                       <Image
-                        src="/pictures/products/seabuckthorn-pulp.webp"
+                        src="https://res.cloudinary.com/tgwjkdi8/image/upload/v1796980466/shree-vidhi-organics/products/seabuckthorn-pulp.webp"
                         alt="Sea Buckthorn Pulp Add-on"
                         width={56}
                         height={56}

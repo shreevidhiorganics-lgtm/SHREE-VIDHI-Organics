@@ -26,6 +26,10 @@ export async function POST(req: NextRequest) {
   try {
     const rawBody = await req.text();
     const appSecret = process.env.WHATSAPP_APP_SECRET?.trim();
+    if (!appSecret && process.env.NODE_ENV === "production") {
+      console.error("[SECURITY] WHATSAPP_APP_SECRET is not configured in production.");
+      return NextResponse.json({ error: "Webhook verification not configured." }, { status: 401 });
+    }
     if (appSecret) {
       const signature = req.headers.get("x-hub-signature-256") || "";
       const expected =

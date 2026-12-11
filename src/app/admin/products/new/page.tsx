@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Save, Plus, Trash2 } from "lucide-react";
+import { ArrowLeft, Save, Upload, Loader2 } from "lucide-react";
 import { categories } from "@/lib/data/initial-data";
 import { useUIStore } from "@/store/ui-store";
 import { slugify } from "@/lib/utils";
@@ -11,6 +11,7 @@ import { slugify } from "@/lib/utils";
 export default function CreateProductPage() {
   const router = useRouter();
   const { addToast } = useUIStore();
+  const [isUploading, setIsUploading] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -27,6 +28,31 @@ export default function CreateProductPage() {
     isNewArrival: true,
     imageUrl: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80",
   });
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setIsUploading(true);
+    try {
+      const body = new FormData();
+      body.append("file", file);
+      const res = await fetch("/api/admin/upload", {
+        method: "POST",
+        body,
+      });
+      const data = await res.json();
+      if (!res.ok || !data.url) {
+        addToast(data.error || "Cloudinary upload failed.", "error");
+        return;
+      }
+      setFormData((prev) => ({ ...prev, imageUrl: data.url }));
+      addToast("Image uploaded to Cloudinary!", "success");
+    } catch {
+      addToast("Network error uploading image.", "error");
+    } finally {
+      setIsUploading(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -135,15 +161,44 @@ export default function CreateProductPage() {
 
           <div>
             <label className="text-xs font-bold text-forest-900 block mb-1">
-              Image URL *
+              Product Image (Cloudinary Upload or URL) *
             </label>
-            <input
-              type="url"
-              required
-              value={formData.imageUrl}
-              onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-              className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-forest-800 font-mono"
-            />
+            <div className="flex items-center gap-2">
+              <input
+                type="url"
+                required
+                value={formData.imageUrl}
+                onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
+                className="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-forest-800 font-mono"
+              />
+              <label className="inline-flex items-center gap-1.5 bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl cursor-pointer shrink-0">
+                {isUploading ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Upload className="w-3.5 h-3.5" />
+                )}
+                <span>{isUploading ? "Uploading..." : "Upload"}</span>
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp,image/avif"
+                  disabled={isUploading}
+                  onChange={handleImageUpload}
+                  className="hidden"
+                />
+              </label>
+            </div>
+            {formData.imageUrl && (
+              <div className="mt-2 flex items-center gap-2">
+                <img
+                  src={formData.imageUrl}
+                  alt="Product preview"
+                  className="w-12 h-12 rounded-lg object-cover border border-gray-200"
+                />
+                <span className="text-[11px] text-muted-foreground truncate">
+                  Live preview
+                </span>
+              </div>
+            )}
           </div>
 
           <div>

@@ -17,7 +17,7 @@ export const curatedBundles: ProductBundle[] = [
     mrpTotal: 799,
     bundlePrice: 599,
     savingsPercentage: 25,
-    image: "/pictures/products/kapur-kachri.webp",
+    image: "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796980082/shree-vidhi-organics/products/kapur-kachri.webp",
     isPopular: true,
   },
   {
@@ -35,7 +35,7 @@ export const curatedBundles: ProductBundle[] = [
     mrpTotal: 999,
     bundlePrice: 749,
     savingsPercentage: 25,
-    image: "/pictures/products/natural-ubtan.webp",
+    image: "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796980461/shree-vidhi-organics/products/natural-ubtan.webp",
     isPopular: true,
   },
   {
@@ -53,7 +53,7 @@ export const curatedBundles: ProductBundle[] = [
     mrpTotal: 699,
     bundlePrice: 529,
     savingsPercentage: 24,
-    image: "/pictures/products/beetroot-powder.webp",
+    image: "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796980078/shree-vidhi-organics/products/beetroot-powder.webp",
     isPopular: false,
   },
 ];

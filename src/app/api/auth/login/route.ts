@@ -44,6 +44,13 @@ export async function POST(req: NextRequest) {
         );
       }
 
+      if (existingUser.role === "ADMIN") {
+        return NextResponse.json(
+          { error: "Admin accounts must sign in with email and password." },
+          { status: 403 }
+        );
+      }
+
       // Successful login resets rate limit
       resetRateLimit(`otp_verify:${cleanPhone}`);
 

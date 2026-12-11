@@ -209,11 +209,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/ingredients" className="hover:text-[#D8C7A3] transition-colors">
-                  Materia Medica
-                </Link>
-              </li>
-              <li>
                 <Link href="/contact" className="hover:text-[#D8C7A3] transition-colors">
                   Contact Support
                 </Link>

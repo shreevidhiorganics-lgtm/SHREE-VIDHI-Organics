@@ -105,7 +105,6 @@ export function Header() {
     { name: "Shop", href: "/shop", hasMega: true },
     { name: "Hair Rituals", href: "/shop/hair-care", categorySlug: "hair-care" },
     { name: "Skin & Face", href: "/shop/skin-care", categorySlug: "skin-care" },
-    { name: "Materia Medica", href: "/ingredients" },
     { name: "Our Heritage", href: "/our-story" },
     { name: "Journal", href: "/blog" },
   ];

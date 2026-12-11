@@ -166,16 +166,7 @@ export function MobileMenu() {
               onClick={closeMobileMenu}
               className="flex items-center justify-between py-2.5 font-medium text-xs sm:text-sm text-forest-950 border-b border-[#EDE7DD]"
             >
-              <span>Varanasi Roots & Philosophy</span>
-              <ChevronRight className="w-3.5 h-3.5 text-[#8C6D32]" />
-            </Link>
-
-            <Link
-              href="/ingredients"
-              onClick={closeMobileMenu}
-              className="flex items-center justify-between py-2.5 font-medium text-xs sm:text-sm text-forest-950 border-b border-[#EDE7DD]"
-            >
-              <span>Vedic Materia Medica</span>
+              <span>Varanasi Roots &amp; Philosophy</span>
               <ChevronRight className="w-3.5 h-3.5 text-[#8C6D32]" />
             </Link>
 
