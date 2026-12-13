@@ -6,7 +6,7 @@ export const siteSettings: SiteSettings = {
   supportPhone: "",
   supportEmail: "shreevidhiorganics@gmail.com",
   supportAddress: "N15/170 A Badi Gaibi Chauraha, Birdopur, Varanasi, Uttar Pradesh - 221010, India",
-  instagramUrl: "https://instagram.com/shreevidhiorganics",
+  instagramUrl: "https://www.instagram.com/shree_vidhi_organics/",
   facebookUrl: "https://facebook.com/shreevidhiorganics",
   youtubeUrl: "https://youtube.com/@shreevidhiorganics",
 };
@@ -1710,7 +1710,7 @@ export const products: Product[] = [
         "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796980086/shree-vidhi-organics/products/methi-powder-why-infographic.webp",
         "alt": "Why Choose Shree Vidhi Methi Powder",
         "isPrimary": false,
-        "displayOrder": 2
+        "displayOrder": 3
       }
     ],
     "variants": [
@@ -1949,8 +1949,8 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-sbt-1",
-        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796980466/shree-vidhi-organics/products/seabuckthorn-pulp.webp",
-        "alt": "Shree Vidhi Sea Buckthorn Pulp 500ml Can",
+        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1797150859/shree-vidhi-organics/products/seabuckthorn-pulp.webp",
+        "alt": "Shree Vidhi Sea Buckthorn Pulp 500ml Box and Bottle",
         "isPrimary": true,
         "displayOrder": 1
       },
@@ -1963,15 +1963,8 @@ export const products: Product[] = [
       },
       {
         "id": "img-sbt-2",
-        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796980466/shree-vidhi-organics/products/seabuckthorn-pulp-set.webp",
-        "alt": "Shree Vidhi Sea Buckthorn Pulp & Bottle Set",
-        "isPrimary": false,
-        "displayOrder": 2
-      },
-      {
-        "id": "img-sbt-3",
-        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796980465/shree-vidhi-organics/products/seabuckthorn-juice-showcase.webp",
-        "alt": "Sea Buckthorn 100% Natural Juice Showcase",
+        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1797150860/shree-vidhi-organics/products/seabuckthorn-pulp-box.webp",
+        "alt": "Shree Vidhi Sea Buckthorn Pulp 500ml Packaging Box",
         "isPrimary": false,
         "displayOrder": 3
       }
@@ -2033,17 +2026,10 @@ export const products: Product[] = [
       },
       {
         "id": "img-shk-2",
-        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796980467/shree-vidhi-organics/products/shikakai-powder-showcase.webp",
-        "alt": "Shree Vidhi Pure Shikakai Powder 100g Studio Showcase with Shikakai Pods",
-        "isPrimary": false,
-        "displayOrder": 2
-      },
-      {
-        "id": "img-shk-3",
         "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796983677/shree-vidhi-organics/products/shikakai-powder-back.webp",
         "alt": "Shree Vidhi Pure Shikakai Powder 100g Back Label Information",
         "isPrimary": false,
-        "displayOrder": 3
+        "displayOrder": 2
       }
     ],
     "variants": [
@@ -2103,15 +2089,15 @@ export const products: Product[] = [
       },
       {
         "id": "img-avnt-2",
-        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796980074/shree-vidhi-organics/products/aloe-vera-gel-neem-tulsi-back.webp",
-        "alt": "Shree Vidhi Aloe Vera Gel Neem & Tulsi 200ml Back Label",
+        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1797149673/shree-vidhi-organics/products/aloe-vera-gel-neem-tulsi-detail.webp",
+        "alt": "Shree Vidhi Aloe Vera Gel Neem & Tulsi 200ml Back Label Information",
         "isPrimary": false,
         "displayOrder": 2
       },
       {
         "id": "img-avnt-3",
-        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796980074/shree-vidhi-organics/products/aloe-vera-gel-neem-tulsi-showcase.webp",
-        "alt": "Shree Vidhi Aloe Vera Gel + Neem & Tulsi 200ml Studio Showcase",
+        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796980074/shree-vidhi-organics/products/aloe-vera-gel-neem-tulsi-back.webp",
+        "alt": "Shree Vidhi Aloe Vera Gel Neem & Tulsi 200ml Bottle Back",
         "isPrimary": false,
         "displayOrder": 3
       }
@@ -2166,24 +2152,31 @@ export const products: Product[] = [
     "images": [
       {
         "id": "img-ash-1",
-        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796980077/shree-vidhi-organics/products/ashwagandha-capsules.webp",
+        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1797150856/shree-vidhi-organics/products/ashwagandha-capsules.webp",
         "alt": "Shree Vidhi Ashwagandha 60 Capsules Bottle",
         "isPrimary": true,
         "displayOrder": 1
       },
       {
         "id": "img-ash-2",
-        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796980077/shree-vidhi-organics/products/ashwagandha-capsules-showcase.webp",
-        "alt": "Shree Vidhi Ashwagandha 60 Capsules Studio Showcase with Roots",
+        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796983678/shree-vidhi-organics/products/ashwagandha-capsules-back.webp",
+        "alt": "Shree Vidhi Ashwagandha 60 Capsules Back Label Information",
         "isPrimary": false,
         "displayOrder": 2
       },
       {
         "id": "img-ash-3",
-        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796983678/shree-vidhi-organics/products/ashwagandha-capsules-back.webp",
-        "alt": "Shree Vidhi Ashwagandha 60 Capsules Back Label Information",
+        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1797150858/shree-vidhi-organics/products/ashwagandha-capsules-open.webp",
+        "alt": "Shree Vidhi Ashwagandha 60 Capsules Open Bottle",
         "isPrimary": false,
         "displayOrder": 3
+      },
+      {
+        "id": "img-ash-4",
+        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1797150857/shree-vidhi-organics/products/ashwagandha-capsules-bottle-back.webp",
+        "alt": "Shree Vidhi Ashwagandha 60 Capsules Bottle Back Label",
+        "isPrimary": false,
+        "displayOrder": 4
       }
     ],
     "variants": [

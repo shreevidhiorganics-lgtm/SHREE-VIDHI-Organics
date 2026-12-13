@@ -5,6 +5,7 @@ import { OrganizationLocalBusinessJsonLd, FaqJsonLd } from "@/components/seo/Jso
 import { faqs as storeFaqs } from "@/lib/data/initial-data";
 
 import { SeaBuckthornSpotlight } from "@/components/home/SeaBuckthornSpotlight";
+import { AshwagandhaSpotlight } from "@/components/home/AshwagandhaSpotlight";
 import { FeaturedSection } from "@/components/home/FeaturedSection";
 import { ShopByConcern } from "@/components/home/ShopByConcern";
 import { BrandRangeSection } from "@/components/home/BrandRangeSection";
@@ -53,6 +54,9 @@ export default function HomePage() {
   const seaBuckthornProduct = allProducts.find(
     (p) => p.id === "prod-seabuckthorn-pulp" || p.slug?.includes("sea-buckthorn")
   );
+  const ashwagandhaProduct = allProducts.find(
+    (p) => p.id === "prod-ashwagandha-capsules" || p.slug?.includes("ashwagandha")
+  );
 
   return (
     <div className="flex flex-col">
@@ -83,6 +87,9 @@ export default function HomePage() {
 
       {/* 5. Interactive Shop by Concern */}
       <ShopByConcern />
+
+      {/* 5b. Spotlight of Ashwagandha Capsules */}
+      <AshwagandhaSpotlight product={ashwagandhaProduct} />
 
       {/* 6. Why Choose Us / Brand Value Proposition */}
       <BrandRangeSection />

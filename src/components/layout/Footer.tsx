@@ -109,7 +109,7 @@ export function Footer() {
             {/* Social Icons */}
             <div className="flex items-center gap-2.5 pt-2">
               <a
-                href="https://instagram.com/shreevidhiorganics"
+                href="https://www.instagram.com/shree_vidhi_organics/"
                 target="_blank"
                 rel="noreferrer"
                 className="w-9 h-9 rounded-full bg-[#0F1712] border border-[#C5A872]/30 flex items-center justify-center text-[#D8C7A3] hover:text-[#FAF8F5] hover:border-[#C5A872] hover:shadow-[0_0_15px_rgba(197,168,114,0.35)] hover:scale-105 transition-all"

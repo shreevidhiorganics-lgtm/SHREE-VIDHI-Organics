@@ -27,7 +27,15 @@ export function OrganizationLocalBusinessJsonLd() {
           name: "Aditi Singh",
         },
         email: "shreevidhiorganics@gmail.com",
-        sameAs: ["https://www.instagram.com/shreevidhiorganics/"],
+        sameAs: ["https://www.instagram.com/shree_vidhi_organics/"],
+        knowsAbout: [
+          "Ayurveda",
+          "Herbal Hair Care",
+          "Natural Skincare",
+          "Ubtan Face Packs",
+          "Ayurvedic Supplements",
+          "Himalayan Sea Buckthorn",
+        ],
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "customer service",
@@ -60,6 +68,23 @@ export function OrganizationLocalBusinessJsonLd() {
             closes: "19:00",
           },
         ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${baseUrl}/#website`,
+        url: baseUrl,
+        name: "Shree Vidhi Organics",
+        publisher: {
+          "@id": `${baseUrl}/#organization`,
+        },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${baseUrl}/search?q={search_term_string}`,
+          },
+          "query-input": "required name=search_term_string",
+        },
       },
     ],
   };
@@ -94,19 +119,48 @@ export function ProductJsonLd({ product }: { product: Product }) {
     img.url.startsWith("http") ? img.url : `${baseUrl}${img.url}`
   );
   const price = product.variants?.[0]?.price ?? product.salePrice;
+  const packSize = product.variants?.[0]?.size || product.variants?.[0]?.title;
   const inStock = product.stock > 0;
+
+  const additionalProperty: { "@type": string; name: string; value: string }[] = [
+    {
+      "@type": "PropertyValue",
+      name: "Formulation",
+      value: "100% Pure Ayurvedic & Natural (Paraben & Sulfate Free)",
+    },
+  ];
+  if (packSize) {
+    additionalProperty.push({
+      "@type": "PropertyValue",
+      name: "Net Quantity",
+      value: packSize,
+    });
+  }
+  if (product.ingredientsText) {
+    additionalProperty.push({
+      "@type": "PropertyValue",
+      name: "Key Ingredients",
+      value: product.ingredientsText.slice(0, 250),
+    });
+  }
 
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
+    category: product.categoryName,
     image: images.length > 0 ? images : [`${baseUrl}/pictures/banners/hero_banner_shreevidhi.webp`],
     description: product.shortDesc || product.description.slice(0, 300),
     sku: product.sku,
+    countryOfOrigin: {
+      "@type": "Country",
+      name: "India",
+    },
     brand: {
       "@type": "Brand",
       name: "Shree Vidhi Organics",
     },
+    additionalProperty,
     offers: {
       "@type": "Offer",
       url: productUrl,
@@ -165,6 +219,45 @@ export function FaqJsonLd({
         text: faq.answer,
       },
     })),
+  };
+
+  return <JsonLdScript data={data} />;
+}
+
+export function CategoryCollectionJsonLd({
+  categoryName,
+  categorySlug,
+  description,
+  products,
+}: {
+  categoryName: string;
+  categorySlug: string;
+  description: string;
+  products: Pick<Product, "name" | "slug">[];
+}) {
+  const baseUrl = getSiteUrl();
+  const pageUrl = `${baseUrl}/shop/${categorySlug}`;
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${pageUrl}#collection`,
+    name: categoryName,
+    description,
+    url: pageUrl,
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "[data-aeo-summary]"],
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: products.length,
+      itemListElement: products.map((product, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: product.name,
+        url: `${baseUrl}/product/${product.slug}`,
+      })),
+    },
   };
 
   return <JsonLdScript data={data} />;

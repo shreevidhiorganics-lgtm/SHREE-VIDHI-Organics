@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { dataStore } from "@/lib/db/data-store";
 import { ensureDatabaseHydrated } from "@/lib/db/server-sync";
 import { ShopClient } from "@/components/shop/ShopClient";
-import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { BreadcrumbJsonLd, CategoryCollectionJsonLd } from "@/components/seo/JsonLd";
 import { getSiteUrl } from "@/lib/utils";
 
 export const revalidate = 60;
@@ -85,6 +85,11 @@ export default async function CategoryShopPage({
   const products = dataStore
     .getProducts()
     .filter((p) => p.status === "PUBLISHED");
+  const categoryProducts = products.filter(
+    (p) =>
+      p.categoryId === activeCat.id ||
+      p.categoryName?.toLowerCase() === activeCat.name.toLowerCase()
+  );
 
   const breadcrumbs = [
     { name: "Home", url: "/" },
@@ -95,6 +100,12 @@ export default async function CategoryShopPage({
   return (
     <>
       <BreadcrumbJsonLd items={breadcrumbs} />
+      <CategoryCollectionJsonLd
+        categoryName={activeCat.name}
+        categorySlug={activeCat.slug}
+        description={activeCat.description}
+        products={categoryProducts}
+      />
       <ShopClient
         initialProducts={products}
         initialCategory={activeCat.slug}
