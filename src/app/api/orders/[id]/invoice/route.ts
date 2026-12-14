@@ -121,8 +121,7 @@ export async function GET(
         <h1 class="brand-title">SHREE VIDHI ORGANICS</h1>
         <div class="brand-subtitle">Varanasi Vedic Ayurvedic Formulation</div>
         <div style="font-size: 11px; color: #57534e; margin-top: 4px;">
-          GSTIN: <strong>${escapeHtml(inv.sellerDetails.gstin)}</strong> | AYUSH: ${escapeHtml(inv.sellerDetails.ayushLicense)}<br>
-          FSSAI Lic: ${escapeHtml(inv.sellerDetails.fssaiLicense)}<br>
+          GSTIN: <strong>${escapeHtml(inv.sellerDetails.gstin)}</strong><br>
           ${escapeHtml(inv.sellerDetails.address)}
         </div>
       </div>

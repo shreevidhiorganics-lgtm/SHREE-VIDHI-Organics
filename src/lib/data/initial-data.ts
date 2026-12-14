@@ -2026,7 +2026,7 @@ export const products: Product[] = [
       },
       {
         "id": "img-shk-2",
-        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796983677/shree-vidhi-organics/products/shikakai-powder-back.webp",
+        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1797239557/shree-vidhi-organics/products/shikakai-powder-back.webp",
         "alt": "Shree Vidhi Pure Shikakai Powder 100g Back Label Information",
         "isPrimary": false,
         "displayOrder": 2
@@ -2089,17 +2089,10 @@ export const products: Product[] = [
       },
       {
         "id": "img-avnt-2",
-        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1797149673/shree-vidhi-organics/products/aloe-vera-gel-neem-tulsi-detail.webp",
+        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1797239558/shree-vidhi-organics/products/aloe-vera-gel-neem-tulsi-detail.webp",
         "alt": "Shree Vidhi Aloe Vera Gel Neem & Tulsi 200ml Back Label Information",
         "isPrimary": false,
         "displayOrder": 2
-      },
-      {
-        "id": "img-avnt-3",
-        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796980074/shree-vidhi-organics/products/aloe-vera-gel-neem-tulsi-back.webp",
-        "alt": "Shree Vidhi Aloe Vera Gel Neem & Tulsi 200ml Bottle Back",
-        "isPrimary": false,
-        "displayOrder": 3
       }
     ],
     "variants": [
@@ -2159,7 +2152,7 @@ export const products: Product[] = [
       },
       {
         "id": "img-ash-2",
-        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1796983678/shree-vidhi-organics/products/ashwagandha-capsules-back.webp",
+        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1797239559/shree-vidhi-organics/products/ashwagandha-capsules-back.webp",
         "alt": "Shree Vidhi Ashwagandha 60 Capsules Back Label Information",
         "isPrimary": false,
         "displayOrder": 2
@@ -2170,13 +2163,6 @@ export const products: Product[] = [
         "alt": "Shree Vidhi Ashwagandha 60 Capsules Open Bottle",
         "isPrimary": false,
         "displayOrder": 3
-      },
-      {
-        "id": "img-ash-4",
-        "url": "https://res.cloudinary.com/tgwjkdi8/image/upload/v1797150857/shree-vidhi-organics/products/ashwagandha-capsules-bottle-back.webp",
-        "alt": "Shree Vidhi Ashwagandha 60 Capsules Bottle Back Label",
-        "isPrimary": false,
-        "displayOrder": 4
       }
     ],
     "variants": [

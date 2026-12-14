@@ -19,18 +19,20 @@ export default function MarketingScripts() {
     }
   }, []);
 
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+  const googleAdsId = (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-18609919591").trim();
+  const primaryGoogleTagId = gaId || googleAdsId;
   const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
   if (!hasConsent) return null;
 
   return (
     <>
-      {/* Google Analytics 4 */}
-      {gaId && (
+      {/* Google Tag (GA4 + Google Ads) */}
+      {primaryGoogleTagId && (
         <>
           <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+            src={`https://www.googletagmanager.com/gtag/js?id=${primaryGoogleTagId}`}
             strategy="afterInteractive"
           />
           <Script id="google-analytics" strategy="afterInteractive">
@@ -38,9 +40,8 @@ export default function MarketingScripts() {
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', '${gaId}', {
-                page_path: window.location.pathname,
-              });
+              ${gaId ? `gtag('config', '${gaId}', { page_path: window.location.pathname });` : ""}
+              ${googleAdsId ? `gtag('config', '${googleAdsId}');` : ""}
             `}
           </Script>
         </>

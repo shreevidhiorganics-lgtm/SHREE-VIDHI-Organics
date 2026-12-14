@@ -414,12 +414,11 @@ export function ProductDetailClient({
                   Verified Ayurvedic Authenticity
                 </span>
                 <span className="text-[10px] bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-full border border-emerald-300">
-                  AYUSH Certified
+                  100% Pure Herbal
                 </span>
               </div>
               <p className="text-stone-600 text-[10px] leading-relaxed">
-                License: <strong>UP-AYU-VARANASI-2024/09</strong> | FSSAI: <strong>12724999000123</strong><br />
-                Origin: <strong>Varanasi, UP</strong> • Batch No: <strong>SVO-2026-VRN</strong> • Expiry: <strong>24 Months</strong>
+                Origin: <strong>Varanasi, UP</strong> • Batch No: <strong>SVO-2026-VRN</strong> • Shelf Life: <strong>36 Months</strong>
               </p>
             </div>
           </div>
