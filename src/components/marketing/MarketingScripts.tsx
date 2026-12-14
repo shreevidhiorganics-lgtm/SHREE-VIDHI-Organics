@@ -42,6 +42,7 @@ export default function MarketingScripts() {
               gtag('js', new Date());
               ${gaId ? `gtag('config', '${gaId}', { page_path: window.location.pathname });` : ""}
               ${googleAdsId ? `gtag('config', '${googleAdsId}');` : ""}
+              ${googleAdsId ? `gtag('event', 'conversion', {'send_to': '${googleAdsId}/GZw1CK3b2MgdEOes86lF'});` : ""}
             `}
           </Script>
         </>
