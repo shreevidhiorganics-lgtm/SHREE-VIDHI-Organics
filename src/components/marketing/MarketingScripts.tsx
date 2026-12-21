@@ -22,7 +22,7 @@ export default function MarketingScripts() {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
   const googleAdsId = (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-18609919591").trim();
   const primaryGoogleTagId = gaId || googleAdsId;
-  const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+  const metaPixelId = (process.env.NEXT_PUBLIC_META_PIXEL_ID || "1015121504544632").trim();
 
   if (!hasConsent) return null;
 
